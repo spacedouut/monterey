@@ -67,7 +67,9 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
   - [x] **Combined load** — `stress-gpu --with-cpu` ran all eight cores and both screens for four minutes. The GPU held 710 MHz. The faster cores fell from 2.21 to 1.83 GHz and recovered after cooldown. The cause is still unknown. [Results](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/gpu.md#combined-cpu-and-gpu-test) · [Log](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/pvt-sdc-combined-stress.txt)
 
 - [ ] **Connect the headset and check sound and controls.**
-  - [ ] Check [Wi-Fi and Bluetooth](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/peripherals.md#bluetooth-and-wi-fi) separately and together.
+  - [x] **Wi-Fi and Bluetooth together** — Linux joined a 5 GHz network and reached the router while Bluetooth scanned and switched off and on. [Radio results](https://github.com/spacedouut/linux/blob/327c396642e9af4be7d09752e9144f7d1477de85/Documentation/arm64/qcom/monterey/peripherals.md#radio-results)
+  - [ ] **Wi-Fi** — disconnect and reconnect without crashing the modem. Check that the headset uses its own Wi-Fi address after reboot.
+  - [ ] **Bluetooth** — pair an accessory, switch Bluetooth off and on and reconnect. Measure battery use while idle.
   - [ ] Check the [volume buttons](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/peripherals.md#volume-buttons), then the [speakers, microphone and both headphone jacks](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/peripherals.md#speakers-microphone-and-headphones).
   - [ ] Check that the [wear sensor](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/peripherals.md#wear-sensor) detects putting the headset on and taking it off.
 
