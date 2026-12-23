@@ -57,7 +57,7 @@ SteamVR and games are still untested.
 
 | Feature | | Notes |
 | --- | --- | --- |
-| Speakers and volume | ❔ | |
+| Speakers and volume | 🟡 | Linux detects both volume buttons. Speaker output and volume adjustment still need testing. |
 | Microphone | ❔ | |
 | Headphone jack | ❔ | |
 
