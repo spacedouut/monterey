@@ -57,7 +57,7 @@ SteamVR and games are still untested.
 
 | Feature | | Notes |
 | --- | --- | --- |
-| Speakers and volume | 🟡 | Stereo playback passed on Samsung PVT. Linux detects both volume buttons. Changing playback volume with them still needs testing. |
+| Speakers and volume | 🟡 | Stereo playback works on demand in the Samsung PVT RAM image. Linux detects both volume buttons. |
 | Microphone | ❔ | |
 | Headphone jack | ❔ | |
 
