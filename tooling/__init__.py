@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Unlicense
-"""Host checks and USB status for the original Meta Quest."""
+"""USB identification and read-only preparation for the original Quest."""
 
 from __future__ import annotations
 
@@ -19,12 +19,19 @@ if TYPE_CHECKING:
 class Monterey(Headset):
     """Meta Quest 1: what overpressure's command line and window know of it."""
 
-    info = Info("monterey", "Meta Quest 1", "Snapdragon 835 (APQ8998)", "Check the USB connection to your Quest 1.")
+    info = Info(
+        "monterey",
+        "Meta Quest 1",
+        "Snapdragon 835 (APQ8998)",
+        "Identify your Quest 1 and copy its factory files from the boot menu.",
+    )
 
     def commands(self) -> dict[str, Command]:
-        """Return the command line: overpressure --device monterey dev status."""
+        """Expose USB status, preparation and offline extraction."""
         return {
-            "dev": Command("development.devloop", "identify a Quest 1 over USB with dev status", headset=("status",))
+            "dev": Command("development.devloop", "identify a Quest 1 over USB with dev status", headset=("status",)),
+            "prepare": Command("installer.prepare", "read and verify the headset files from fastboot", headset=True),
+            "extract": Command("installer.prepare", "rebuild the assets from a verified capture", keep=True),
         }
 
     def steps(self) -> Sequence[Step]:
@@ -37,6 +44,13 @@ class Monterey(Headset):
                 "Headset",
                 ("dev", "status"),
                 "Identify a Quest 1 over ADB or fastboot without changing it.",
+            ),
+            Step(
+                "prepare",
+                "Copy headset files",
+                "Headset",
+                ("prepare",),
+                "Start in fastboot to copy firmware and factory settings to your computer.",
             ),
         )
 
