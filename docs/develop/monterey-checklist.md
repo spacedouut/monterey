@@ -77,13 +77,18 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
 
 - [ ] **Track the headset and both controllers.**
   - [x] **Head movement** — The dots stayed in place as the wearer looked around. Matching both screens’ refresh timing cleared the jitter and scanning effect. [Rotation test](https://github.com/spacedouut/linux/blob/0b9f017f23f899609763b022efd8261470834e2f/Documentation/arm64/qcom/monterey/peripherals.md#head-rotation)
-  - [ ] **Cameras** — Read all four cameras together. Match their timing to the motion sensors and use each headset’s own calibration.
+  - [ ] **Cameras**
+    - [x] [Stream all four cameras at 60 frames per second, adjust exposure and match frames to motion timing pulses.](https://github.com/spacedouut/linux/blob/9c213b0ca5d4943d4e2bd7c651c0331623f8369a/Documentation/arm64/qcom/monterey/cameras.md#camera-timing-and-exposure)
+    - [ ] Measure when each picture starts relative to its pulse and check the factory camera settings against a known scene.
   - [ ] **Controller tracking** — Pair both controllers and check that each hand’s position and rotation follow its controller.
   - [ ] **Controller inputs and vibration** — Check the buttons, sticks, triggers and vibration on each controller.
 
 ## 4. Run Steam and SteamVR
 
+Follow the [SteamOS and SteamVR test plan](steamos-steamvr.md).
+
 - [ ] **Make a repeatable SteamOS build.**
+  - [ ] Draw a test picture with Vulkan on the Adreno 540, verify the result and show it in both eyes.
   - [ ] Check which Steam Frame programs run on the Quest’s older processor and graphics chip. Record missing features and memory use.
   - [ ] Check login, the library, saved settings, a simple game and streaming.
 
