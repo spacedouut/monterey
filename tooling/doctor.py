@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Unlicense
-"""My Headset's checks for overpressure doctor: .env and the host tools, from overpressure's shared ones."""
+"""Meta Quest 1's checks for overpressure doctor: .env and the host tools, from overpressure's shared ones."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
     from overpressure.api.v2.doctor import Check, Host
 
-NEEDED_FOR = "My Headset's commands"
+NEEDED_FOR = "Meta Quest 1's commands"
 
 
 def env(_host: Host) -> list[Check]:

@@ -6,7 +6,7 @@
 
 # How it works
 
-How each part of My Headset's system works and why, with its verified results.
+How each part of Meta Quest 1's system works and why, with its verified results.
 
 | Document | Contents |
 | --- | --- |

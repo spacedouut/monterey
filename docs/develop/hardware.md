@@ -1,12 +1,12 @@
 <!--
-  How My Headset is worked on with the hardware: everything a contributor needs to change the headset and get it
+  How Meta Quest 1 is worked on with the hardware: everything a contributor needs to change the headset and get it
   back. AGENTS.md keeps a few lines of it and links here. Replace each {{...}} as it is found; a section that does
   not apply goes.
 -->
 
 # Working on the headset
 
-**TL;DR.** {{how My Headset is put into development mode, reached from the computer, flashed and brought back to
+**TL;DR.** {{how Meta Quest 1 is put into development mode, reached from the computer, flashed and brought back to
 stock, in two or three sentences}}
 
 ## Development mode

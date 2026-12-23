@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Unlicense
-"""My Headset's development commands.
+"""Meta Quest 1's development commands.
 
-    overpressure --device myheadset dev status   what this computer sees of the headset on USB
+    overpressure --device monterey dev status   what this computer sees of the headset on USB
 
 A starting point: it reads nothing but adb's list. The headset's own commands (images, flashing, a
 development loop) go here or into modules of their own, each named in HEADSET.commands(), in the folder of
@@ -14,7 +14,7 @@ import argparse
 import subprocess
 import sys
 
-from devices.myheadset.tooling import localconfig
+from devices.monterey.tooling import localconfig
 
 
 def status() -> int:
@@ -31,7 +31,7 @@ def status() -> int:
 
 def main(argv: list[str]) -> int:
     """Run a development command."""
-    parser = argparse.ArgumentParser(prog="overpressure --device myheadset dev")
+    parser = argparse.ArgumentParser(prog="overpressure --device monterey dev")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status", help="what this computer sees of the headset on USB")
     args = parser.parse_args(argv)

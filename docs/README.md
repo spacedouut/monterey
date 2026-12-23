@@ -1,12 +1,12 @@
 <!--
-  The index of My Headset's documents, in the four parts every overpressure repository has. Each part's folder
+  The index of Meta Quest 1's documents, in the four parts every overpressure repository has. Each part's folder
   has a README.md that indexes it: a sentence or two on what the part is for, then its documents in reading order.
   A part with no document yet is left out: delete its folder and its row here.
 -->
 
 # Documents
 
-How My Headset's system works, how it is built and how it is tested. What works and how to install it: the
+How Meta Quest 1's system works, how it is built and how it is tested. What works and how to install it: the
 [README](../README.md).
 
 | Document | Contents |

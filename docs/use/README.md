@@ -4,9 +4,9 @@
   what to click or type and what happens. Replace each {{...}}, one row per document in reading order.
 -->
 
-# Using My Headset
+# Using Meta Quest 1
 
-For owners of My Headset: how to install the system, use the headset day to day and get back to the stock system.
+For owners of Meta Quest 1: how to install the system, use the headset day to day and get back to the stock system.
 
 | Document | Contents |
 | --- | --- |

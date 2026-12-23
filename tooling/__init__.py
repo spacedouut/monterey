@@ -1,12 +1,5 @@
 # SPDX-License-Identifier: Unlicense
-"""My Headset's host tooling: HEADSET, its commands, the window's steps and its doctor checks.
-
-overpressure loads HEADSET from here (docs/develop/adding-a-headset.md in overpressure). The template's one command,
-dev status (development/devloop.py), shows how a command and a window step reach the headset; the headset's own
-workflow replaces it: its images, its installer (install_plan, workflows, questions), its look at the headset on USB
-(assess), its backup (backup_set) and its logs (support_files), each in the folder of its role (development/,
-installer/, stock/), as the PICO 4's are.
-"""
+"""Host checks and USB status for the original Meta Quest."""
 
 from __future__ import annotations
 
@@ -20,13 +13,13 @@ if TYPE_CHECKING:
     from overpressure.api.v2.doctor import Check, Host
 
 
-class MyHeadset(Headset):
-    """My Headset: what overpressure's command line and window know of it."""
+class Monterey(Headset):
+    """Meta Quest 1: what overpressure's command line and window know of it."""
 
-    info = Info("myheadset", "My Headset", "My SoC", "the approach in one line, for Advanced mode's header")
+    info = Info("monterey", "Meta Quest 1", "Snapdragon 835 (APQ8998)", "Check the USB connection to your Quest 1.")
 
     def commands(self) -> dict[str, Command]:
-        """Return the command line: overpressure --device myheadset dev status."""
+        """Return the command line: overpressure --device monterey dev status."""
         return {"dev": Command("development.devloop", "the development commands: dev status")}
 
     def steps(self) -> Sequence[Step]:
@@ -43,4 +36,4 @@ class MyHeadset(Headset):
         return probes()
 
 
-HEADSET = MyHeadset()
+HEADSET = Monterey()

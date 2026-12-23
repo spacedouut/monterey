@@ -5,7 +5,7 @@
 
 # Developing
 
-For contributors to My Headset's module: how its work is built, tested and released. What a coding agent needs
+For contributors to Meta Quest 1's module: how its work is built, tested and released. What a coding agent needs
 to start, the commands and the hard rules: [AGENTS.md](../../AGENTS.md).
 
 | Document | Contents |

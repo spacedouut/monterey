@@ -9,7 +9,7 @@ Mark an item complete with the commit, unit alias, test result and a link to san
 ## Starting point
 
 - [x] Locate the [live FDT and vendor config](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/README.md) from one Quest 1 running SteamOS on 4.4.205-perf+ (linux a44a44b2c2df). The tree reports vs1 pvt b (SDC), qcom,apq8998, four Oculus camera nodes and SyncBoss.
-- [x] Locate Valve 7.2 sources with msm8998.dtsi, the [layer map](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/.github/layers), [core](https://github.com/overpressure/overpressure/blob/main/docs/develop/adding-a-headset.md) and [template](../../TEMPLATE.md). The plugin still identifies as myheadset, API 2.0. No Monterey 7.2 boot confirmed.
+- [x] Locate Valve 7.2 sources with msm8998.dtsi, the [layer map](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/.github/layers), [core](https://github.com/overpressure/overpressure/blob/main/docs/develop/adding-a-headset.md) and [template](https://github.com/overpressure/headset-template). At the start the plugin used the template name and API 2.0. The first Linux 7.2 boot was still ahead.
 
 ## 1 · Establish the build and boot path
 
@@ -27,7 +27,7 @@ Mark an item complete with the commit, unit alias, test result and a link to san
 
 ## 2 · Start these in parallel with kernel bring-up
 
-- [ ] Move the development link from devices/myheadset to devices/monterey. Run the template naming script for monterey, "Meta Quest 1", "Snapdragon 835 (APQ8998)". Verify metadata, environment prefix, docs, tests and discovery from the core checkout.
+- [x] Name the plugin `monterey` for Meta Quest 1 (Snapdragon 835). Check discovery, settings, documentation and tests from the Overpressure checkout.
 - [ ] Implement read-only doctor, dev status and device matching across stock, bootloader, recovery and installed Linux. Correlate reconnects. Reject ambiguous devices, wrong model, unknown builds and unsupported partition layouts. Test with sanitized fixtures for A and B.
 - [ ] On the working system record CPU features, ELF loader and library requirements, GPU extensions, runtime versions, memory pressure and existing adaptations. Test the intended Frame binaries on the 835 early. Track illegal instructions, missing ABI features and unavailable Vulkan extensions by component.
 - [ ] Inventory firmware, calibration, panel data, controller services and tracking dependencies. Map each to an owner backup or redistributable package, version, consumer and validation test. Keep unique data private and per unit.

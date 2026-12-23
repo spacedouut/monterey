@@ -1,9 +1,9 @@
 # AGENTS.md
 
-**My Headset** (`myheadset`, My SoC) gets Linux and a SteamOS-compatible system from
+**Meta Quest 1** (`monterey`, Snapdragon 835 (APQ8998)) gets Linux and a SteamOS-compatible system from
 [overpressure](https://github.com/overpressure/overpressure), on Valve's Steam Frame kernel. This repository is its
 module, with its own releases: the host tooling overpressure loads for it, its tests and its documents. It is
-dropped into `devices/myheadset/` of an overpressure checkout. My Headset is in development, with nothing to
+dropped into `devices/monterey/` of an overpressure checkout. Meta Quest 1 is in development, with nothing to
 install yet; each feature's status is in [README.md](README.md), what comes next in this repository's GitHub
 issues.
 
@@ -18,14 +18,14 @@ An overpressure checkout set up for development
 cloned into it; every command runs from the overpressure checkout's root:
 
 ```sh
-git clone https://github.com/overpressure/myheadset devices/myheadset   # once; headset add never replaces it
-uv run python -m unittest discover -t . -s devices/myheadset/tests     # host tests, seconds, no hardware
-uv run ruff format --check devices/myheadset && uv run ruff check devices/myheadset && uv run ty check devices/myheadset
-python scripts/check-docs.py --repo devices/myheadset                  # links, the README, AGENTS.md
-python scripts/check-private.py --repo devices/myheadset --history     # identifiers and vendor data, in every commit
+git clone https://github.com/spacedouut/monterey devices/monterey   # once; headset add never replaces it
+uv run python -m unittest discover -t . -s devices/monterey/tests     # host tests, seconds, no hardware
+uv run ruff format --check devices/monterey && uv run ruff check devices/monterey && uv run ty check devices/monterey
+python scripts/check-docs.py --repo devices/monterey                  # links, the README, AGENTS.md
+python scripts/check-private.py --repo devices/monterey --history     # identifiers and vendor data, in every commit
 uv run overpressure devices                                             # it loads, or why not
-uv run overpressure --device myheadset steps                            # its steps and their command lines
-uv run overpressure --device myheadset dev status                       # what this computer sees of the headset
+uv run overpressure --device monterey steps                            # its steps and their command lines
+uv run overpressure --device monterey dev status                       # what this computer sees of the headset
 ```
 
 Commands that touch the headset ask to accept a disclaimer first: in unattended runs pass `--accept-disclaimer`.
@@ -37,7 +37,7 @@ Commands that touch the headset ask to accept a disclaimer first: in unattended 
   same folders. `.github/`: CI and the release workflow.
 - `docs/`: [use](docs/use/README.md), [internals](docs/internals/README.md), [develop](docs/develop/README.md),
   [reference](docs/reference/README.md).
-- Private and generated, ignored, at the overpressure checkout's root: `backup/myheadset/`, `assets/myheadset/`,
+- Private and generated, ignored, at the overpressure checkout's root: `backup/monterey/`, `assets/monterey/`,
   `cache/`, `out/`, `.env`.
 
 Each file and folder, and where new code goes: [the repository](docs/develop/layout.md).
@@ -48,14 +48,14 @@ Each file and folder, and where new code goes: [the repository](docs/develop/lay
   No device serials or similar identifiers in code or documents; they belong in `.env`.
 - **Hardware needs a recoverable path.** Before anything writes to the headset, a verified backup exists and the
   way back to stock is known to work. Ask before the first flash or low-level action of a session. Name here what
-  must never be written on My Headset, and what crashes its kernel, as it is found.
+  must never be written on Meta Quest 1, and what crashes its kernel, as it is found.
 - **One build at a time:** builds share their build roots and caches.
 - **overpressure only through its interface:** the tooling and its tests import overpressure only through
   `overpressure.api.v2`, never its app or command line.
 
 ## Hardware workflow
 
-How My Headset is put into development mode, reached, flashed and brought back to stock, in a few lines here as it
+How Meta Quest 1 is put into development mode, reached, flashed and brought back to stock, in a few lines here as it
 is found; the walkthrough and its traps: [working on the headset](docs/develop/hardware.md).
 
 ## Testing policy
