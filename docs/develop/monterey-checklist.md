@@ -1,6 +1,6 @@
 # Monterey · SteamOS on Quest 1
 
-**Current status** — Linux 7.2 runs from memory on the Samsung PVT test headset. Two of three cold starts passed. Both screens and the GPU work. Recovery and a normal Horizon boot still need checking.
+**Current status** — Linux 7.2 runs from memory on the Samsung PVT test headset. The headset can start from fully off and return to Horizon. Both screens and the GPU work. Recovery still needs testing.
 
 **Keep the Samsung PVT B as our reference.** It runs SteamOS on Linux 4.4. Both boot slots contain the same custom kernel. We haven’t verified a factory backup.
 
@@ -18,10 +18,7 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
   - [x] Build Linux 7.2 with all nine reserved memory regions. Check the USB prompt and shutdown in three simulated boots.
   - [x] Package the Samsung PVT image. [Boot twice from memory](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/pvt-sdc-boot.txt) with storage disabled and return to fastboot.
 
-- [ ] **Prove the test headset can start from fully off and get back to Horizon.**
-  - [x] Complete [cold starts 1 and 2](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/pvt-sdc-cold-boot.txt). Both reported `7.2.0-monterey-test1+` over USB and returned to fastboot.
-  - [ ] Complete cold start 3. Save the USB log, check the build, CPU, memory, clock and Power button, then return to the boot menu. The screens can stay dark.
-  - [ ] Confirm Horizon reaches its home screen after unlocking. Neither cold start tested this.
+- [x] **Prove the test headset can start from fully off and get back to Horizon.**
 
 ## 2. Make installation reversible
 
