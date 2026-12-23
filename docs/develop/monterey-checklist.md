@@ -72,7 +72,8 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
   - [x] **Wi-Fi address** — the private RAM image used this headset’s factory address on two boots, through both scans and after restarting Wi-Fi.
   - [ ] **Bluetooth** — pair an accessory, switch Bluetooth off and on and reconnect. Measure battery use while idle.
   - [x] **Volume buttons** — Linux recorded three taps on each volume button and one on Power. Every tap gave one press and one release. [Results](https://github.com/spacedouut/linux/blob/2726716585b80cae9ff4f606f3492392ba93e7d4/Documentation/arm64/qcom/monterey/peripherals.md#volume-buttons)
-  - [ ] Check the [speakers, microphone and both headphone jacks](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/peripherals.md#speakers-microphone-and-headphones). Confirm the buttons change playback volume.
+  - [x] **Speakers** — On Samsung PVT, the low tone played on the left and the higher tone on the right. The speaker amplifier switched off after playback. [Results](https://github.com/spacedouut/linux/blob/e2ac8fd723388b3729eef36b436da82852700ebc/Documentation/arm64/qcom/monterey/peripherals.md#speakers-microphone-and-headphones)
+  - [ ] Confirm the volume buttons change playback volume. Check the [microphone and both headphone jacks](https://github.com/spacedouut/linux/blob/e2ac8fd723388b3729eef36b436da82852700ebc/Documentation/arm64/qcom/monterey/peripherals.md#remaining-audio-checks).
   - [ ] Check that the [wear sensor](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/peripherals.md#wear-sensor) detects putting the headset on and taking it off.
 
 - [ ] **Track the headset and both controllers.**
