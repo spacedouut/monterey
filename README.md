@@ -37,7 +37,7 @@ SteamVR and games are still untested.
 
 | Feature | | Notes |
 | --- | --- | --- |
-| Head tracking (6DoF) | ❔ | |
+| Head tracking (6DoF) | 🟡 | Turning and tilting work in a short test. Leaning and walking still need camera tracking. |
 | Controller tracking | ❔ | |
 | Hand tracking | ❔ | |
 | Eye tracking | ➖ | |
@@ -57,16 +57,16 @@ SteamVR and games are still untested.
 
 | Feature | | Notes |
 | --- | --- | --- |
-| Speakers and volume | ❔ | |
-| Microphone | ❔ | |
-| Headphone jack | ❔ | |
+| Speakers and volume | 🟡 | Stereo playback works on demand in the Samsung PVT RAM image. Linux detects both volume buttons. |
+| Microphone | ✅ | The built-in array picked up sound and mute worked. Both channels showed the same levels. |
+| Headphone jack | ✅ | Both sockets played stereo, tested one at a time. The speakers stayed off during headphone playback. |
 
 ### Connections and power
 
 | Feature | | Notes |
 | --- | --- | --- |
-| Wi-Fi | ❔ | |
-| Bluetooth | ❔ | |
+| Wi-Fi | 🟡 | Rejoined a 5 GHz network four times with the [driver fix](https://github.com/spacedouut/linux/pull/6). A private RAM image kept the factory Wi-Fi address across two boots. |
+| Bluetooth | ✅ | The MX Mechanical Mini paired, reconnected after Bluetooth was switched off and on, and sent keystrokes. The RAM image forgets pairings on reboot. |
 | Battery and charging | 🟡 | Linux reads charge, temperature, voltage and current. Charging still needs testing. |
 | Sleep | ❔ | |
 | Battery life | ❔ | |
