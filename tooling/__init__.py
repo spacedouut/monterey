@@ -7,10 +7,13 @@ from typing import TYPE_CHECKING
 
 from overpressure.api.v2.headset import Command, Headset, Info, Step, tools_step
 
+from . import doctor, localconfig, status
+
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
 
     from overpressure.api.v2.doctor import Check, Host
+    from overpressure.api.v2.headset import Found
 
 
 class Monterey(Headset):
@@ -20,20 +23,30 @@ class Monterey(Headset):
 
     def commands(self) -> dict[str, Command]:
         """Return the command line: overpressure --device monterey dev status."""
-        return {"dev": Command("development.devloop", "the development commands: dev status")}
+        return {
+            "dev": Command("development.devloop", "identify a Quest 1 over USB with dev status", headset=("status",))
+        }
 
     def steps(self) -> Sequence[Step]:
         """Return the window's steps, in order: the host tools, then what reaches the headset."""
         return (
             tools_step(),
-            Step("status", "Status", "Headset", ("dev", "status"), "What this computer sees of the headset on USB."),
+            Step(
+                "status",
+                "Status",
+                "Headset",
+                ("dev", "status"),
+                "Identify a Quest 1 over ADB or fastboot without changing it.",
+            ),
         )
 
-    def dependencies(self) -> Sequence[Callable[[Host], list[Check]]]:
-        """Return the doctor's checks: .env and the host tools (tooling/doctor.py)."""
-        from .doctor import probes  # noqa: PLC0415  # doctor imports this package: a top-level import is circular
+    def assess(self) -> Found:
+        """Identify one attached Quest without starting a workflow."""
+        return status.assess(localconfig.load())
 
-        return probes()
+    def dependencies(self) -> Sequence[Callable[[Host], list[Check]]]:
+        """Check the Android platform tools used for USB status."""
+        return (doctor.tools,)
 
 
 HEADSET = Monterey()

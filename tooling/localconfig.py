@@ -20,6 +20,11 @@ class Settings(_base.DeviceSettings):
     PREFIX = "MONTEREY_"
     CODENAME = "monterey"  #: its backups and private files in backup/monterey/ and assets/monterey/
 
+    def targets(self) -> dict[str, str]:
+        """Use both tools by default, or only the explicitly selected serials."""
+        tools = {"adb": self.adb_serial, "fastboot": self.fastboot_serial}
+        return {tool: serial for tool, serial in tools.items() if serial} or tools
+
 
 def load() -> Settings:
     """Return the settings from .env and the environment."""
