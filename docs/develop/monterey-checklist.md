@@ -73,12 +73,14 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
   - [ ] **Bluetooth** — pair an accessory, switch Bluetooth off and on and reconnect. Measure battery use while idle.
   - [x] **Volume buttons** — Linux recorded three taps on each volume button and one on Power. Every tap gave one press and one release. [Results](https://github.com/spacedouut/linux/blob/2726716585b80cae9ff4f606f3492392ba93e7d4/Documentation/arm64/qcom/monterey/peripherals.md#volume-buttons)
   - [x] **Speakers** — On Samsung PVT, the low tone played on the left and the higher tone on the right. The speaker amplifier switched off after playback. [Results](https://github.com/spacedouut/linux/blob/e2ac8fd723388b3729eef36b436da82852700ebc/Documentation/arm64/qcom/monterey/peripherals.md#speakers-microphone-and-headphones)
-  - [ ] Confirm the volume buttons change playback volume. Check the [microphone and both headphone jacks](https://github.com/spacedouut/linux/blob/e2ac8fd723388b3729eef36b436da82852700ebc/Documentation/arm64/qcom/monterey/peripherals.md#remaining-audio-checks).
+  - [ ] Check the [microphone and both headphone jacks](https://github.com/spacedouut/linux/blob/e2ac8fd723388b3729eef36b436da82852700ebc/Documentation/arm64/qcom/monterey/peripherals.md#remaining-audio-checks).
   - [ ] Check that the [wear sensor](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/peripherals.md#wear-sensor) detects putting the headset on and taking it off.
 
 - [ ] **Track the headset and both controllers.**
-  - [ ] Read head movement and all four cameras together. Check timing and use each headset’s own calibration.
-  - [ ] Pair and track both controllers. Check buttons, sticks, triggers and vibration.
+  - [ ] **Head movement** — Read the motion sensors and check that turning or tilting the headset moves the view in the right direction.
+  - [ ] **Cameras** — Read all four cameras together. Match their timing to the motion sensors and use each headset’s own calibration.
+  - [ ] **Controller tracking** — Pair both controllers and check that each hand’s position and rotation follow its controller.
+  - [ ] **Controller inputs and vibration** — Check the buttons, sticks, triggers and vibration on each controller.
 
 ## 4. Run Steam and SteamVR
 
