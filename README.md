@@ -66,7 +66,7 @@ SteamVR and games are still untested.
 | Feature | | Notes |
 | --- | --- | --- |
 | Wi-Fi | 🟡 | Rejoined a 5 GHz network four times with the [driver fix](https://github.com/spacedouut/linux/pull/6). A private RAM image kept the factory Wi-Fi address across two boots. |
-| Bluetooth | 🟡 | Low Energy discovery works alongside Wi-Fi. Pairing still needs testing. |
+| Bluetooth | ✅ | The MX Mechanical Mini paired, reconnected after Bluetooth was switched off and on, and sent keystrokes. The RAM image forgets pairings on reboot. |
 | Battery and charging | 🟡 | Linux reads charge, temperature, voltage and current. Charging still needs testing. |
 | Sleep | ❔ | |
 | Battery life | ❔ | |
