@@ -120,7 +120,8 @@ class BootTests(unittest.TestCase):
             image = Path("verified-image.img")
             boot.start(self.settings, target, image)
 
-        self.assertEqual(calls[-1], (["/tools/fastboot", "-s", SERIAL, "boot", str(image)], boot.BOOT_TIMEOUT))
+        fastboot = str(Path(self.settings.tool("fastboot")).resolve())
+        self.assertEqual(calls[-1], ([fastboot, "-s", SERIAL, "boot", str(image)], boot.BOOT_TIMEOUT))
         self.assertEqual(sum(argv[-2] == "boot" for argv, _ in calls), 1)
 
     def test_start_refuses_if_target_state_changes_before_boot(self):
