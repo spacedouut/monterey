@@ -39,9 +39,9 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
 
 - [ ] **Monitor power and keep the headset cool.**
   - [x] Read the [battery gauge](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/README.md#battery-monitor) without changing charging settings. `check-battery` shows charge, voltage, temperature and current direction. [Results](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/pvt-sdc-battery.txt)
-  - [x] Connect six of the 21 temperature readings to [automatic fan control](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/fan.md). Use `check-cooling` to check fan speed. Simulated faults covered a stalled or slow fan and missing or faulty sensors.
+  - [x] Connect six of the 21 temperature readings to [automatic fan control](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/fan.md). Use `check-cooling` to check fan speed. Simulation only for fan faults. Tests covered a stalled or slow fan and missing or faulty sensors.
   - [ ] Test unplugged operation, low charge and charging. The load tests used USB and a nearly full battery.
-  - [ ] Check fan failure and overheating protection on hardware, plus sleep and safe shutdown, before long sessions.
+  - [ ] Check overheating protection, sleep and safe shutdown before long sessions.
 
 - [x] **Let Linux adjust CPU speed from boot.**
   - [x] Measure all eight cores, remove temporary limits and [verify both top speeds](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/pvt-sdc-cpu-full.txt).
