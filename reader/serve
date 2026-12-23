@@ -1,0 +1,41 @@
+#!/bin/sh
+# SPDX-License-Identifier: Unlicense
+# Only fixed names are ever read. A binary record is followed by its SHA-256.
+set -eu
+stty raw -echo
+# BusyBox ash supports a timeout for abandoned connections.
+# shellcheck disable=SC3045
+while IFS= read -r -t 150 request; do
+	case "$request" in
+		back) exit 0 ;;
+		status)
+			if [ -e /ready ]; then
+				echo 'MONTEREY 1 RO'
+				cat /files/layout
+				for f in /files/camera_calibration_v2.json /files/PROX_PS_* /files/wlan_mac.bin /files/bt_nv.bin; do
+					[ -f "$f" ] || continue
+					echo "file ${f##*/} $(stat -c %s "$f")"
+				done
+			else
+				echo 'MONTEREY 1 ERROR'
+			fi
+			echo END
+			continue ;;
+	esac
+	[ -e /ready ] || { echo ERROR; continue; }
+	case "$request" in
+		boot_[ab].img|system_[ab].img|modem_[ab].img|bluetooth_[ab].img)
+			file=/files/$request
+			[ -b "$file" ] && [ "$(blockdev --getro "$file")" = 1 ] || exit 1
+			size=$(blockdev --getsize64 "$file") ;;
+		camera_calibration_v2.json|PROX_PS_CAL_VERSION|PROX_PS_CANC|PROX_PS_THDL|PROX_PS_THDH|wlan_mac.bin|bt_nv.bin)
+			file=/files/$request
+			[ -f "$file" ] || { echo ERROR; continue; }
+			size=$(stat -c %s "$file") ;;
+		*) echo ERROR; continue ;;
+	esac
+	echo "FILE $request $size"
+	dd if="$file" bs=256k 2>/dev/null
+	sum=$(sha256sum "$file")
+	echo "SHA256 ${sum%% *}"
+done
