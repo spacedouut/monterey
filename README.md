@@ -59,7 +59,7 @@ SteamVR and games are still untested.
 | --- | --- | --- |
 | Speakers and volume | 🟡 | Stereo playback works on demand in the Samsung PVT RAM image. Linux detects both volume buttons. |
 | Microphone | ✅ | The built-in array picked up sound and mute worked. Both channels showed the same levels. |
-| Headphone jack | ❔ | |
+| Headphone jack | ✅ | Both sockets played stereo, tested one at a time. The speakers stayed off during headphone playback. |
 
 ### Connections and power
 
