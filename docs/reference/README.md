@@ -27,3 +27,30 @@ Set these optional values in the Overpressure checkout's private `.env` or in th
 Setting just one serial limits the check to that mode. Setting both checks both lists for exact matches.
 If zero or multiple devices match, Status stops. It never falls back to another device.
 Keep serials out of issues and commits.
+
+## Prepare and extract
+
+`prepare` starts with one unlocked Quest in fastboot. It uses the fastboot serial when set,
+otherwise the configured ADB serial if present. It never starts ADB or boots Horizon.
+The only boot command is `fastboot boot`. See [how to build the reader](../develop/hardware.md#build-the-reader).
+
+```sh
+uv run overpressure --device monterey prepare
+uv run overpressure --device monterey extract backup/monterey/reader/capture-EXAMPLE
+```
+
+The first command also extracts the files. Use the second to repeat that step with the folder
+printed by the first command. Each run creates a new folder. The original files stay intact.
+
+| Setting | Default or purpose |
+| --- | --- |
+| `MONTEREY_READER_IMAGE` | `assets/monterey/reader.img` |
+| `MONTEREY_READER_SHA256` | Required checksum from the trusted build, checked before boot |
+| `MONTEREY_CAPTURES` | `backup/monterey/reader` |
+| `MONTEREY_EXTRACTED` | `assets/monterey/headsets` |
+
+The extracted folder contains `calibration/`, `proximity/`, `wifi_mac`, `bt_mac` and `firmware/`.
+The firmware folder has `audio/`, `gpu/`, `radio/` and a separate `reference/` folder for the four
+Android camera and SyncBoss libraries. Linux does not run these libraries.
+The Linux distribution still supplies the A530 microcode pair, ath10k firmware and regulatory database.
+No public Horizon image is used.

@@ -1,0 +1,55 @@
+#!/bin/sh
+# SPDX-License-Identifier: Unlicense
+# No host-supplied paths. Linux reports start and size in 512-byte sectors.
+set -eu
+umask 077
+tries=0
+while [ ! -e /sys/class/block/sde23/partition ]; do
+	tries=$((tries + 1))
+	[ "$tries" -le 20 ] || exit 1
+	sleep 1
+done
+for disk in /sys/block/sd*; do
+	[ -d "$disk" ] || exit 1
+	blockdev --setro "/dev/${disk##*/}"
+	[ "$(cat "$disk/ro")" = 1 ]
+done
+: > /actual
+for part in /sys/class/block/sd*/partition; do
+	path=${part%/partition}
+	name=${path##*/}
+	label=$(sed -n 's/^PARTNAME=//p' "$path/uevent")
+	case "$label" in
+		''|*[!a-zA-Z0-9_-]*) exit 1 ;;
+	esac
+	[ "$(blockdev --getro "/dev/$name")" = 1 ]
+	printf '%s %s %s %s\n' "$name" "$label" "$(cat "$path/start")" "$(cat "$path/size")" >> /actual
+	case "$label" in
+		system_[ab]|boot_[ab]|modem_[ab]|private)
+			ln -s "/dev/$name" "/files/$label.img" ;;
+	esac
+done
+sort /actual > /sorted
+sort /layout | cmp - /sorted
+cat /sorted
+[ "$(readlink /files/private.img)" = /dev/sda8 ]
+[ "$(blockdev --getsize64 /files/private.img)" = 67108864 ]
+mount -t ext4 -o ro,noload,nodev,nosuid,noexec /files/private.img /private-ro
+trap 'umount /private-ro' EXIT
+grep -q ' /private-ro ext4 ro,' /proc/mounts
+copy_file()
+{
+	src=/private-ro/$1
+	[ -s "$src" ] && [ -f "$src" ] || return 0
+	[ "$(readlink -f "$src")" = "$src" ] || exit 1
+	[ "$(stat -c %s "$src")" -le "$3" ] || exit 1
+	cp "$src" "/files/$2"
+}
+copy_file calibration/camera_calibration_v2.json camera_calibration_v2.json 1048576
+for item in PROX_PS_CAL_VERSION PROX_PS_CANC PROX_PS_THDL PROX_PS_THDH; do
+	copy_file "$item" "$item" 64
+done
+copy_file wlan_mac.bin wlan_mac.bin 1024
+copy_file bluetooth/.bt_nv.bin bt_nv.bin 128
+umount /private-ro
+trap - EXIT

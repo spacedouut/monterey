@@ -4,17 +4,17 @@
 [![CI on main](https://github.com/spacedouut/monterey/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/spacedouut/monterey/actions/workflows/ci.yml?query=branch%3Amain)
 [![Chat: the Overpressure help room on Matrix](https://img.shields.io/badge/chat-Overpressure%20help-2a66ec?logo=matrix&logoColor=white)](https://matrix.to/#/#overpressure-help:matrix.org)
 
-**Check whether [Overpressure](https://github.com/overpressure/overpressure) can see your original Quest.**
-The Monterey plugin reads the headset model over USB and tells you whether it's running Android or sitting
-at the boot menu. It leaves the headset unchanged.
+**Copy your Quest 1's firmware and factory settings with [Overpressure](https://github.com/overpressure/overpressure).**
+Start at the boot menu. A small Linux image runs in memory, reads the files over USB and returns the
+headset to the boot menu. Horizon stays on the headset. You do not need an Android login or a public system image.
 
 | | |
 | --- | --- |
-| **Status** | In development. USB detection has passed simulated tests. |
+| **Status** | In development. Read-only preparation is available. Installing SteamOS is still pending. |
 | **Newest release** | None yet |
 | **Your headset** | Meta Quest 1 (Monterey) |
-| **Your computer** | Linux tested with simulated USB tools. Windows and macOS still need checking. |
-| **Tested on** | Linux 7.2 hardware tests used one Samsung PVT headset. The plugin still needs a live test. |
+| **Your computer** | macOS for the USB test. Linux for building the reader and extracting saved files. Windows supports Status only. |
+| **Tested on** | One unlocked Samsung PVT headset with the tested partition layout. |
 
 ## What works
 
@@ -94,13 +94,15 @@ SteamVR and games are still untested.
 
 - An original Quest and a USB cable that carries data.
 - An Overpressure development checkout with the Monterey plugin and Android platform-tools.
-- Either the boot menu or Android with USB debugging enabled.
+- For **Copy headset files**, an unlocked Samsung PVT headset at the boot menu, a [reader image](docs/develop/hardware.md#build-the-reader) and at least 3 GiB free.
+- For **Status**, either the boot menu or Android with USB debugging enabled.
 
 See [Check the USB connection](docs/use/README.md) for what to expect in each mode.
 
 ## Install
 
-There is no installer or release yet.
+[Copy headset files](docs/use/README.md#copy-headset-files) is the first preparation step.
+It saves a private set of files on your computer. You cannot install or restore a system yet.
 
 ## If something goes wrong
 

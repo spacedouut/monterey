@@ -13,4 +13,26 @@ shows `Monterey (pvt-SDC)` on the Samsung PVT headset. Only this known revision 
 The only slot labels are A and B. Raw tool output stays out of the report, including error messages.
 
 A model match says nothing about the software version, storage layout or whether a backup exists.
-The Android property and the complete plugin workflow still need checking on hardware.
+The Android property still needs a live test.
+
+## How the read-only copy works
+
+The plugin checks the board revision, unlock state and battery voltage (at least 3,600 mV).
+It records the active slot, both retry counters and both boot success flags, then checks them again
+before starting the reader and after the same device returns to fastboot.
+
+The temporary Linux system marks the storage devices read-only. Both ends check all 57 partition
+names, offsets and sizes against [the tested layout](../../reader/layout.txt). Another board revision
+or storage layout needs its own checks. The reader mounts only the partition named `private`, read-only
+with journal replay disabled. It copies seven named settings into memory, checks their paths and
+unmounts the partition. It offers a fixed list of files over USB and never opens a remote shell.
+
+The computer checks the factory camera serial against fastboot before requesting the large images.
+It acknowledges 16 KiB blocks so the Mac's serial queue can keep up. Each file must match the
+headset's independent SHA-256 calculation. After fastboot returns, the host verifies the saved files
+again and publishes the capture. A separate step reads ext4 and FAT directly from those files.
+The headset's system image supplies Bluetooth firmware. The modem image supplies the Wi-Fi board file
+as `bdwlan.bin`, which Linux expects as `board.bin`.
+
+This capture has its own folder apart from Overpressure's recovery backups. It omits user data,
+the inactive system and modem, and the rest of private storage. No command here writes a partition.

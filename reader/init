@@ -1,0 +1,41 @@
+#!/bin/sh
+# SPDX-License-Identifier: Unlicense
+# Standalone ramdisk. Never start a shell on the USB port.
+export PATH=/bin
+/bin/busybox --install -s /bin
+umask 077
+
+back()
+{
+	return-to-fastboot
+	while :; do sleep 60; done
+}
+
+mount -t devtmpfs none /dev || back
+mount -t proc none /proc || back
+mount -t sysfs none /sys || back
+mount -t configfs none /sys/kernel/config || back
+show-eyes --black >/dev/null 2>&1 || :
+mkdir /files /private-ro || back
+scan >/files/layout 2>/dev/kmsg && touch /ready
+
+g=/sys/kernel/config/usb_gadget/monterey
+(
+	set -e
+	mkdir "$g"
+	cd "$g"
+	echo 0x1d6b >idVendor
+	echo 0x0104 >idProduct
+	mkdir strings/0x409
+	echo Overpressure >strings/0x409/manufacturer
+	echo 'Monterey reader v2' >strings/0x409/product
+	mkdir configs/c.1 functions/acm.usb0
+	ln -s "$g/functions/acm.usb0" configs/c.1/
+	set -- /sys/class/udc/*
+	[ "$#" -eq 1 ] && [ -e "$1" ] || exit 1
+	echo "${1##*/}" >UDC
+) || back
+# Bound the RAM boot even if the host disappears in mid-transfer.
+(sleep 1800; back) &
+setsid -c serve </dev/ttyGS0 >/dev/ttyGS0 2>/dev/kmsg
+back
