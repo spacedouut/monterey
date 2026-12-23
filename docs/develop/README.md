@@ -10,6 +10,8 @@ to start, the commands and the hard rules: [AGENTS.md](../../AGENTS.md).
 
 | Document | Contents |
 | --- | --- |
+| [Monterey checklist](monterey-checklist.md) | Quest 1 progress, test results and remaining work |
+| [Original engineering plan](monterey-technical-notes.md) | Initial scope and acceptance criteria |
 | [layout.md](layout.md) | the repository: each file and folder, where new code goes, the private files |
 | [hardware.md](hardware.md) | working on the headset: development mode, reaching it, flashing, back to stock, traps |
 | [releasing.md](releasing.md) | how a release is made |
