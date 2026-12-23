@@ -29,7 +29,7 @@ SteamVR and games are still untested.
 | --- | --- | --- |
 | Both displays | 🟡 | 1440 × 1600 per eye at 72 Hz. Both screens dim, switch off and wake up together. |
 | Lens distance (IPD) | ❔ | |
-| Standby when taken off | ❔ | |
+| Standby when taken off | 🟡 | Linux detects when you put the headset on or take it off. Automatic standby still needs userspace support. |
 | Cooling | 🟡 | The fan adjusts automatically. Fan failures have only been simulated. |
 | Graphics | 🟡 | The Adreno 540 drew smooth motion in both eyes in a short test. |
 
