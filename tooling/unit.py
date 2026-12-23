@@ -18,7 +18,7 @@ PROXIMITY = (
     "PROX_PS_THDL",
     "PROX_PS_THDH",
 )
-OPTIONAL_MACS = ("wifi_mac", "bt_mac")
+BT_SIZE = 9
 _CAMERA_IDS = {"0", "1", "2", "3"}
 _CAMERA_WIDTH = 640
 _CAMERA_HEIGHT = 480
@@ -31,6 +31,12 @@ _ROTATION_TOLERANCE = 1e-4
 
 class _InvalidUnitDataError(ValueError):
     """A source backup or destination did not meet the unit data contract."""
+
+    def __init__(self) -> None:
+        """Give a safe explanation without including device values."""
+        super().__init__(
+            "Check that the factory calibration and radio addresses belong to this headset and are complete."
+        )
 
 
 def _read(backup_dir: Path, name: str, limit: int) -> bytes:
@@ -97,7 +103,7 @@ def _check_camera(camera: object) -> None:
     _check_transform(camera.get("DeviceFromCamera"))
 
 
-def _check_calibration(data: bytes, serial: str) -> None:
+def check_calibration(data: bytes, serial: str) -> None:
     """Apply the validation used by the Monterey camera calibration fetcher."""
     if len(data) > _CALIBRATION_SIZE_LIMIT:
         raise _InvalidUnitDataError
@@ -137,34 +143,30 @@ def _proximity_value(data: bytes) -> int:
     return value
 
 
-def _optional_file(backup_dir: Path, name: str, limit: int) -> bytes | None:
-    path = backup_dir / name
-    try:
-        path.lstat()
-    except FileNotFoundError:
-        return None
-    except OSError:
-        raise _InvalidUnitDataError from None
-    return _read(backup_dir, name, limit)
-
-
-def _check_mac(data: bytes) -> None:
-    if re.fullmatch(rb"(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}(?:\r?\n)?", data) is None:
+def _addresses(folder: Path) -> dict[str, bytes]:
+    """Decode Horizon's WLAN text file and the little-endian Bluetooth NV record."""
+    wlan = _read(folder, "wlan_mac.bin", 1024)
+    match = re.fullmatch(rb"Intf0MacAddress=([0-9A-Fa-f]{12})\r?\nEND\r?\n?", wlan)
+    bt = _read(folder, "bt_nv.bin", BT_SIZE)
+    if not match or len(bt) != BT_SIZE or not bt.startswith(b"\x01\x01\x06"):
         raise _InvalidUnitDataError
+    wifi = bytes.fromhex(match[1].decode("ascii"))
+    bluetooth = bt[3:][::-1]
+    if wifi == bluetooth or any(addr[0] & 1 or not any(addr) for addr in (wifi, bluetooth)):
+        raise _InvalidUnitDataError
+    return {
+        "wifi_mac": wifi.hex(":").encode("ascii") + b"\n",
+        "bt_mac": bluetooth.hex(":").encode("ascii") + b"\n",
+    }
 
 
 def extract(backup_dir: Path, output: Path, serial: str) -> None:
-    """Copy validated per-device data into the caller's new private output directory.
-
-    All required source files must be present. Camera calibration must match ``serial`` and be factory data;
-    proximity values must satisfy the Monterey kernel's parser and range checks. ``wifi_mac`` and ``bt_mac`` are
-    copied only when present and valid. Validation completes before any output is created.
-    """
+    """Check all per-device settings before writing any of them to the new private folder."""
     if not serial:
         raise _InvalidUnitDataError
 
     calibration = _read(backup_dir, CALIBRATION, _CALIBRATION_SIZE_LIMIT)
-    _check_calibration(calibration, serial)
+    check_calibration(calibration, serial)
 
     proximity: dict[str, bytes] = {}
     values: dict[str, int] = {}
@@ -175,12 +177,7 @@ def extract(backup_dir: Path, output: Path, serial: str) -> None:
     if values["PROX_PS_CAL_VERSION"] > _VERSION_MAX or values["PROX_PS_THDH"] <= values["PROX_PS_THDL"]:
         raise _InvalidUnitDataError
 
-    macs: dict[str, bytes] = {}
-    for name in OPTIONAL_MACS:
-        data = _optional_file(backup_dir, name, 19)
-        if data is not None:
-            _check_mac(data)
-            macs[name] = data
+    macs = _addresses(backup_dir)
 
     try:
         calibration_dir = output / "calibration"

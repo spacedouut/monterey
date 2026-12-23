@@ -38,23 +38,24 @@ def _backup(root: Path) -> tuple[Path, Path]:
     (backup / "PROX_PS_CANC").write_bytes(b"300\n")
     (backup / "PROX_PS_THDL").write_bytes(b"10\n")
     (backup / "PROX_PS_THDH").write_bytes(b"100\n")
+    (backup / "wlan_mac.bin").write_bytes(b"Intf0MacAddress=020000000001\nEND\n")
+    (backup / "bt_nv.bin").write_bytes(bytes.fromhex("010106030000000002"))
     output = root / "output"
     output.mkdir(mode=0o700)
     return backup, output
 
 
 class UnitTests(unittest.TestCase):
-    def test_extracts_valid_device_data_and_optional_mac(self):
+    def test_extracts_valid_device_data_and_radio_addresses(self):
         with tempfile.TemporaryDirectory() as temporary:
             backup, output = _backup(Path(temporary))
             wifi_mac = b"02:00:00:00:00:01\n"
-            (backup / "wifi_mac").write_bytes(wifi_mac)
 
             extract(backup, output, SERIAL)
 
             self.assertEqual(
                 {path.name for path in output.iterdir()},
-                {"calibration", "proximity", "wifi_mac"},
+                {"calibration", "proximity", "wifi_mac", "bt_mac"},
             )
             self.assertEqual(
                 (output / "calibration" / "camera_calibration_v2.json").read_bytes(),
@@ -63,6 +64,7 @@ class UnitTests(unittest.TestCase):
             for name in ("PROX_PS_CAL_VERSION", "PROX_PS_CANC", "PROX_PS_THDL", "PROX_PS_THDH"):
                 self.assertEqual((output / "proximity" / name).read_bytes(), (backup / name).read_bytes())
             self.assertEqual((output / "wifi_mac").read_bytes(), wifi_mac)
+            self.assertEqual((output / "bt_mac").read_bytes(), b"02:00:00:00:00:03\n")
 
     def test_rejects_invalid_or_incomplete_data_before_writing_output(self):
         cases = ("wrong_serial", "invalid_thresholds", "invalid_mac", "missing_proximity")
@@ -74,7 +76,7 @@ class UnitTests(unittest.TestCase):
                 elif case == "invalid_thresholds":
                     (backup / "PROX_PS_THDH").write_bytes(b"10\n")
                 elif case == "invalid_mac":
-                    (backup / "bt_mac").write_bytes(b"not-a-mac\n")
+                    (backup / "bt_nv.bin").write_bytes(b"not-a-mac\n")
                 else:
                     (backup / "PROX_PS_CANC").unlink()
 
