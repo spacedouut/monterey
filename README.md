@@ -37,7 +37,7 @@ SteamVR and games are still untested.
 
 | Feature | | Notes |
 | --- | --- | --- |
-| Head tracking (6DoF) | ❔ | |
+| Head tracking (6DoF) | 🟡 | Turning and tilting work in a short test. Leaning and walking still need camera tracking. |
 | Controller tracking | ❔ | |
 | Hand tracking | ❔ | |
 | Eye tracking | ➖ | |

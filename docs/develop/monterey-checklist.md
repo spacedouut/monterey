@@ -78,7 +78,7 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
   - [x] **Wear sensor** — Linux detected all three covers and uncovers. It also detected the wearer putting the headset on and taking it off. [Results](https://github.com/spacedouut/linux/blob/4a3f0345fcc45aaf304fa4866022a8a1ddd21c5f/Documentation/arm64/qcom/monterey/peripherals.md#wear-sensor)
 
 - [ ] **Track the headset and both controllers.**
-  - [ ] **Head movement** — Read the motion sensors and check that turning or tilting the headset moves the view in the right direction.
+  - [x] **Head movement** — The dots stayed in place as the wearer looked around. Matching both screens’ refresh timing cleared the jitter and scanning effect. [Rotation test](https://github.com/spacedouut/linux/blob/0b9f017f23f899609763b022efd8261470834e2f/Documentation/arm64/qcom/monterey/peripherals.md#head-rotation)
   - [ ] **Cameras** — Read all four cameras together. Match their timing to the motion sensors and use each headset’s own calibration.
   - [ ] **Controller tracking** — Pair both controllers and check that each hand’s position and rotation follow its controller.
   - [ ] **Controller inputs and vibration** — Check the buttons, sticks, triggers and vibration on each controller.
