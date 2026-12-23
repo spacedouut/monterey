@@ -17,6 +17,9 @@ root.
   `HEADSET` (its commands, the window's steps, its doctor checks), beside `localconfig.py` (its settings: the
   defaults, what the installer records, a developer's `.env` overrides with `MONTEREY_` keys, `env.example`) and
   `doctor.py` (host checks) and `status.py` (USB identification). `development/`: `devloop.py` the development commands (`dev`).
+- `tooling/installer/` checks the fastboot target, runs the USB reader and saves the capture.
+  `tooling/stock/` validates the settings and extracts files from the saved partition images.
+- `reader/` builds the temporary Linux image. The host and image share the partition map in `layout.txt`.
 - `tests/`: host tests, no hardware, in the same folders as the code they test.
 - `docs/`: its documents, in the four parts of every overpressure repository ([docs/README.md](../README.md)).
   `README.md` is the owners' overview, in overpressure's
