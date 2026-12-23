@@ -12,7 +12,9 @@ while IFS= read -r -t 150 request; do
 			if [ -e /ready ]; then
 				echo 'MONTEREY 2 RO'
 				cat /files/layout
-				for f in /files/camera_calibration_v2.json /files/PROX_PS_* /files/wlan_mac.bin /files/bt_nv.bin; do
+				for f in /files/camera_calibration_v2.json /files/PROX_PS_* \
+					/files/IPD_MIN /files/IPD_MAX /files/IAD_MIN /files/IAD_MAX \
+					/files/wlan_mac.bin /files/bt_nv.bin; do
 					[ -f "$f" ] || continue
 					echo "file ${f##*/} $(stat -c %s "$f")"
 				done
@@ -28,7 +30,7 @@ while IFS= read -r -t 150 request; do
 			file=/files/$request
 			[ -b "$file" ] && [ "$(blockdev --getro "$file")" = 1 ] || exit 1
 			size=$(blockdev --getsize64 "$file") ;;
-		camera_calibration_v2.json|PROX_PS_CAL_VERSION|PROX_PS_CANC|PROX_PS_THDL|PROX_PS_THDH|wlan_mac.bin|bt_nv.bin)
+		camera_calibration_v2.json|PROX_PS_CAL_VERSION|PROX_PS_CANC|PROX_PS_THDL|PROX_PS_THDH|IPD_MIN|IPD_MAX|IAD_MIN|IAD_MAX|wlan_mac.bin|bt_nv.bin)
 			file=/files/$request
 			[ -f "$file" ] || { echo ERROR; continue; }
 			size=$(stat -c %s "$file") ;;

@@ -67,20 +67,32 @@ def read_headset(settings: localconfig.Settings) -> Path:
 
 def extract(settings: localconfig.Settings, folder: Path) -> Path:
     """Rebuild from a complete, verified capture without using USB."""
+    if folder.is_symlink() or not folder.is_dir():
+        msg = "The capture is not a plain folder."
+        raise ValueError(msg)
+    if (folder / "manifest.json").is_symlink():
+        msg = "The capture manifest must not be a link."
+        raise ValueError(msg)
     record = backup.verified_backup(folder)
     slot = record.get("slot", "")
     serial = record.get("serial")
     expected = reader.partitions(slot)
     selected = settings.fastboot_serial or settings.adb_serial
     files = record["files"]
+    required = expected.keys() | reader.LIMITS.keys()
+    with_ipd = required | reader.IPD_LIMITS.keys()
     if (
         not isinstance(serial, str)
         or not serial
         or (selected and selected != serial)
-        or set(files) != expected.keys() | reader.LIMITS.keys()
+        or set(files) not in (required, with_ipd)
+        or any((folder / name).is_symlink() for name in files)
+        or any(
+            (folder / name).exists() or (folder / name).is_symlink() for name in reader.IPD_LIMITS.keys() - files.keys()
+        )
         or any(files[name]["size"] != size for name, size in expected.items())
         or any(files[name]["size"] > limit for name, limit in reader.LIMITS.items())
-        or any((folder / name).is_symlink() for name in files)
+        or any(files[name]["size"] > limit for name, limit in reader.IPD_LIMITS.items() if name in files)
     ):
         msg = "The capture is incomplete or belongs to another headset."
         raise ValueError(msg)

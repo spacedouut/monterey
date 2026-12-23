@@ -20,6 +20,7 @@ if TYPE_CHECKING:
 
 LAYOUT = (Path(__file__).resolve().parents[2] / "reader" / "layout.txt").read_text(encoding="ascii").splitlines()
 LIMITS = {unit.CALIBRATION: 1048576, **dict.fromkeys(unit.PROXIMITY, 15), "wlan_mac.bin": 1024, "bt_nv.bin": 128}
+IPD_LIMITS = dict.fromkeys(unit.IPD, unit.IPD_FILE_LIMIT)
 PRODUCT = "Monterey reader v2"
 MAX_LINE = 256
 BLOCK = 16384
@@ -114,13 +115,14 @@ class Reader:
             msg = "The reader could not confirm the read-only Monterey partition layout."
             raise ValueError(msg)
         sizes = {}
+        file_limits = LIMITS | IPD_LIMITS
         while (line := self._line()) != "END":
             kind, name, count = line.split()
-            if kind != "file" or name in sizes or not 0 < int(count) <= LIMITS.get(name, 0):
+            if kind != "file" or name in sizes or not 0 < int(count) <= file_limits.get(name, 0):
                 msg = "Unexpected factory file or size."
                 raise ValueError(msg)
             sizes[name] = int(count)
-        if sizes.keys() != LIMITS.keys():
+        if sizes.keys() not in (LIMITS.keys(), file_limits.keys()):
             msg = "The headset is missing factory files."
             raise ValueError(msg)
         sizes.update(partitions(slot))
@@ -178,6 +180,7 @@ def capture(previous: set[Path], target: Target, folder: Path) -> None:
             files[name] = reader.copy(folder / name, size)
             if name == unit.CALIBRATION:
                 unit.check_calibration((folder / name).read_bytes(), target.serial)
+        unit.ipd_calibration(folder)
         backup.save_new(
             folder / "manifest.json", {"schema": 1, "slot": target.slot, "serial": target.serial, "files": files}
         )

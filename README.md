@@ -28,7 +28,7 @@ SteamVR and games are still untested.
 | Feature | | Notes |
 | --- | --- | --- |
 | Both displays | 🟡 | 1440 × 1600 per eye at 72 Hz. Both screens dim, switch off and wake up together. |
-| Lens distance (IPD) | ❔ | |
+| Lens distance (IPD) | ❔ | Simulated readings passed. The physical slider still needs a test. |
 | Standby when taken off | ❔ | |
 | Cooling | 🟡 | The fan sped up automatically and slowed down again as the headset cooled. |
 | Graphics | 🟡 | The Adreno 540 drew smooth motion in both eyes in a short test. |

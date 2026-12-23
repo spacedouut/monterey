@@ -28,7 +28,8 @@ and set its checksum on the computer that will run Overpressure.
    and the extracted files. Keep both folders private. They contain headset identifiers and vendor software.
 
 The capture includes both boot images, the active system and modem images, and seven small factory
-files. The reader leaves your apps, accounts, photos and games alone. The copy is **incomplete for recovery**.
+files. If the headset has lens slider calibration, the reader also copies its four settings.
+The reader leaves your apps, accounts, photos and games alone. The copy is **incomplete for recovery**.
 Do not erase Horizon or change boot slots based on it.
 
 If the cable comes loose, wait for the boot menu. If necessary, hold Power to switch off and start again

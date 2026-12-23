@@ -66,6 +66,48 @@ class UnitTests(unittest.TestCase):
             self.assertEqual((output / "wifi_mac").read_bytes(), wifi_mac)
             self.assertEqual((output / "bt_mac").read_bytes(), b"02:00:00:00:00:03\n")
 
+    def test_extracts_optional_ipd_calibration_bytes_unchanged(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            backup, output = _backup(Path(temporary))
+            ipd = {"IPD_MIN": b"510\n", "IPD_MAX": b"+1875\r\n", "IAD_MIN": b"2.5\n", "IAD_MAX": b"16.25"}
+            for name, data in ipd.items():
+                (backup / name).write_bytes(data)
+
+            extract(backup, output, SERIAL)
+
+            self.assertEqual({path.name: path.read_bytes() for path in (output / "ipd").iterdir()}, ipd)
+
+    def test_rejects_partial_or_implausible_ipd_calibration_before_writing(self):
+        complete = {"IPD_MIN": b"510", "IPD_MAX": b"1810", "IAD_MIN": b"2.5", "IAD_MAX": b"16.25"}
+        cases = (
+            {"IPD_MIN": b"510"},
+            {**complete, "IAD_MAX": b"nan"},
+            {**complete, "IPD_MIN": b"0.510", "IPD_MAX": b"1.810"},
+            {**complete, "IPD_MAX": b"1876"},
+            {**complete, "IPD_MIN": b"1810", "IPD_MAX": b"510"},
+            {**complete, "IAD_MAX": b"25.1"},
+        )
+        for values in cases:
+            with self.subTest(values=values), tempfile.TemporaryDirectory() as temporary:
+                backup, output = _backup(Path(temporary))
+                for name, data in values.items():
+                    (backup / name).write_bytes(data)
+                with self.assertRaises(ValueError):
+                    extract(backup, output, SERIAL)
+                self.assertEqual(list(output.iterdir()), [])
+
+    def test_rejects_linked_ipd_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            backup, output = _backup(Path(temporary))
+            for name, data in {"IPD_MIN": b"510", "IPD_MAX": b"1810", "IAD_MIN": b"2.5", "other": b"16"}.items():
+                (backup / name).write_bytes(data)
+            try:
+                (backup / "IAD_MAX").symlink_to(backup / "other")
+            except PermissionError:
+                self.skipTest("Creating symbolic links requires extra privileges on this host")
+            with self.assertRaises(ValueError):
+                extract(backup, output, SERIAL)
+
     def test_rejects_invalid_or_incomplete_data_before_writing_output(self):
         cases = ("wrong_serial", "invalid_thresholds", "invalid_mac", "missing_proximity")
         for case in cases:
