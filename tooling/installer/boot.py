@@ -13,7 +13,7 @@ from overpressure.api.v2 import android, doctor
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from .localconfig import Settings
+    from ..localconfig import Settings
 
 DEVICE_TIMEOUT = 5
 GETVAR_TIMEOUT = 5

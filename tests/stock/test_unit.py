@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from devices.monterey.tooling.unit import extract
+from devices.monterey.tooling.stock.unit import extract
 
 SERIAL = "synthetic-device-serial"
 

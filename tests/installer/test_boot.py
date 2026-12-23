@@ -9,7 +9,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from unittest import mock
 
-from devices.monterey.tooling import boot, localconfig
+from devices.monterey.tooling import localconfig
+from devices.monterey.tooling.installer import boot
 from overpressure.api.v2 import doctor
 
 if TYPE_CHECKING:
