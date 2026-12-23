@@ -1,2 +1,2 @@
 # SPDX-License-Identifier: Unlicense
-"""Host tests of My Headset's development commands."""
+"""Host tests of Meta Quest 1's development commands."""

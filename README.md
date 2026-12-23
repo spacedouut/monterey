@@ -1,38 +1,37 @@
-# My Headset
+# Meta Quest 1
 
-[![Newest release](https://img.shields.io/github/v/release/overpressure/myheadset?include_prereleases&label=release&color=2a66ec)](https://github.com/overpressure/myheadset/releases)
-[![CI on main](https://github.com/overpressure/myheadset/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/overpressure/myheadset/actions/workflows/ci.yml?query=branch%3Amain)
-[![Chat: the My Headset room on Matrix](https://img.shields.io/badge/chat-My%20Headset%20room-2a66ec?logo=matrix&logoColor=white)](https://matrix.to/#/#overpressure-myheadset:matrix.org)
+[![Newest release](https://img.shields.io/github/v/release/spacedouut/monterey?include_prereleases&label=release&color=2a66ec)](https://github.com/spacedouut/monterey/releases)
+[![CI on main](https://github.com/spacedouut/monterey/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/spacedouut/monterey/actions/workflows/ci.yml?query=branch%3Amain)
+[![Chat: the Overpressure help room on Matrix](https://img.shields.io/badge/chat-Overpressure%20help-2a66ec?logo=matrix&logoColor=white)](https://matrix.to/#/#overpressure-help:matrix.org)
 
-**Linux and Valve's SteamVR on My Headset, installed with
-[overpressure](https://github.com/overpressure/overpressure).** It replaces the headset's stock system with a
-system built on Valve's Steam Frame software: SteamVR, the Steam client and its games run on the headset itself,
-without a PC. The way back to the stock system is part of it.
+**Check whether [Overpressure](https://github.com/overpressure/overpressure) can see your original Quest.**
+The Monterey plugin reads the headset model over USB and tells you whether it's running Android or sitting
+at the boot menu. It leaves the headset unchanged.
 
 | | |
 | --- | --- |
-| **Status** | In development: nothing to install yet |
-| **Newest release** | none yet |
-| **Your headset** | My Headset; the stock system versions it needs follow with the first release |
-| **Your computer** | Windows ❔ · Linux ❔ · macOS ❔ |
-| **Tested on** | no headset yet |
-
-> [!WARNING]
-> Installing will erase the stock system's apps and data. The installer makes a full backup first: it is your
-> way back, so keep it safe.
+| **Status** | In development. USB detection has passed simulated tests. |
+| **Newest release** | None yet |
+| **Your headset** | Meta Quest 1 (Monterey) |
+| **Your computer** | Linux tested with simulated USB tools. Windows and macOS still need checking. |
+| **Tested on** | Linux 7.2 hardware tests used one Samsung PVT headset. The plugin still needs a live test. |
 
 ## What works
 
 ✅ Works · 🟡 Works, with limits · ❌ Doesn't work yet · ❔ Not tested yet · ➖ Not on this headset
 
+These results come from [running Linux from memory](docs/develop/monterey-checklist.md) on the test headset.
+SteamVR and games are still untested.
+
 ### Display and comfort
 
 | Feature | | Notes |
 | --- | --- | --- |
-| Both displays | ❔ | |
+| Both displays | 🟡 | 1440 × 1600 per eye at 72 Hz. Both screens dim, switch off and wake up together. |
 | Lens distance (IPD) | ❔ | |
 | Standby when taken off | ❔ | |
-| Cooling | ❔ | |
+| Cooling | 🟡 | The fan adjusts automatically. Fan failures have only been simulated. |
+| Graphics | 🟡 | The Adreno 540 drew smooth motion in both eyes in a short test. |
 
 ### Tracking
 
@@ -41,7 +40,7 @@ without a PC. The way back to the stock system is part of it.
 | Head tracking (6DoF) | ❔ | |
 | Controller tracking | ❔ | |
 | Hand tracking | ❔ | |
-| Eye tracking | ❔ | |
+| Eye tracking | ➖ | |
 | Room setup and boundary | ❔ | |
 | Passthrough (room view) | ❔ | |
 
@@ -68,7 +67,7 @@ without a PC. The way back to the stock system is part of it.
 | --- | --- | --- |
 | Wi-Fi | ❔ | |
 | Bluetooth | ❔ | |
-| Battery and charging | ❔ | |
+| Battery and charging | 🟡 | Linux reads charge, temperature, voltage and current. Charging still needs testing. |
 | Sleep | ❔ | |
 | Battery life | ❔ | |
 
@@ -91,39 +90,25 @@ without a PC. The way back to the stock system is part of it.
 | Upgrade to a new release | ❔ | |
 | Back to the stock system | ❔ | |
 
-Everything that is still open: [the issues](https://github.com/overpressure/myheadset/issues).
-
 ## What you need
 
-- My Headset, charged.
-- A USB-C cable that carries data, not only power.
-- A computer with Windows, Linux or macOS and an internet connection.
+- An original Quest and a USB cable that carries data.
+- An Overpressure development checkout with the Monterey plugin and Android platform-tools.
+- Either the boot menu or Android with USB debugging enabled.
+
+See [Check the USB connection](docs/use/README.md) for what to expect in each mode.
 
 ## Install
 
-There is no release to install yet. Once there is:
-
-1. Download [the overpressure app](https://github.com/overpressure/overpressure#quick-start) for your computer
-   and start it.
-2. Accept the disclaimer, add My Headset with **+** and open it.
-3. Click **Install** and follow the app. It checks your computer and the headset, backs the headset up, then
-   installs.
-4. When the app says so, unplug the headset and put it on.
-
-**Upgrade** installs a newer release and keeps your data. **Restore to stock** brings the stock system back from
-the backup.
+There is no installer or release yet.
 
 ## If something goes wrong
 
-The app says what state the headset is in and what to do next; starting it again goes on where it stopped. To
-report a problem, click **Save logs** on My Headset's page in the app and attach the file to
-[an issue](https://github.com/overpressure/myheadset/issues/new/choose); it leaves out your headset's serial
-numbers.
-
-Questions and quick help: the [My Headset room](https://matrix.to/#/#overpressure-myheadset:matrix.org) and the
-[Help room](https://matrix.to/#/#overpressure-help:matrix.org) of the project's Matrix space.
+Start with the [USB checks](docs/use/README.md). If you [report a problem](https://github.com/spacedouut/monterey/issues/new/choose),
+include the mode and the Status message. Leave out serial numbers and private settings.
 
 ## For developers
 
-How it works, how it is built and how it is tested: [docs/](docs/), starting with
-[AGENTS.md](AGENTS.md) and [docs/develop/releasing.md](docs/develop/releasing.md).
+Start with [the contributor guide](AGENTS.md), [commands and settings](docs/reference/README.md)
+and [the Quest 1 checklist](docs/develop/monterey-checklist.md). The [documentation index](docs/README.md)
+links to the test results and hardware notes.

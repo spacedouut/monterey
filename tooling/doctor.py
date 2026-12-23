@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Unlicense
-"""My Headset's checks for overpressure doctor: .env and the host tools, from overpressure's shared ones."""
+"""Check the platform tools used by Quest 1 status."""
 
 from __future__ import annotations
 
@@ -10,23 +10,16 @@ from overpressure.api.v2 import doctor
 from . import localconfig
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
-
     from overpressure.api.v2.doctor import Check, Host
-
-NEEDED_FOR = "My Headset's commands"
-
-
-def env(_host: Host) -> list[Check]:
-    """Return whether .env is there."""
-    return [doctor.env_check(needed_for=NEEDED_FOR)]
 
 
 def tools(host: Host) -> list[Check]:
-    """Return whether adb and fastboot are there."""
-    return doctor.tool_checks(host, localconfig.load(), needed_for=NEEDED_FOR)
-
-
-def probes() -> list[Callable[[Host], list[Check]]]:
-    """Return the checks, in the order the doctor shows them."""
-    return [env, tools]
+    """Check only the tools used by the selected USB modes. A settings file is optional."""
+    settings = localconfig.load()
+    fix = "Run overpressure tools or set MONTEREY_PLATFORM_TOOLS to your platform-tools folder."
+    return [
+        doctor.version_check(
+            host, name, [settings.tool(name), "version" if name == "adb" else "--version"], "Quest 1 USB status", fix
+        )
+        for name in settings.targets()
+    ]

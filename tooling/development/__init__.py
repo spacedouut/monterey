@@ -1,2 +1,2 @@
 # SPDX-License-Identifier: Unlicense
-"""My Headset's development commands, on overpressure's executor."""
+"""Meta Quest 1's development commands, on overpressure's executor."""

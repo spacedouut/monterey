@@ -5,11 +5,13 @@
 
 # Developing
 
-For contributors to My Headset's module: how its work is built, tested and released. What a coding agent needs
+For contributors to Meta Quest 1's module: how its work is built, tested and released. What a coding agent needs
 to start, the commands and the hard rules: [AGENTS.md](../../AGENTS.md).
 
 | Document | Contents |
 | --- | --- |
+| [Monterey checklist](monterey-checklist.md) | Quest 1 progress, test results and remaining work |
+| [Original engineering plan](monterey-technical-notes.md) | Initial scope and acceptance criteria |
 | [layout.md](layout.md) | the repository: each file and folder, where new code goes, the private files |
-| [hardware.md](hardware.md) | working on the headset: development mode, reaching it, flashing, back to stock, traps |
+| [hardware.md](hardware.md) | USB modes, board revisions and limits of the hardware tests |
 | [releasing.md](releasing.md) | how a release is made |

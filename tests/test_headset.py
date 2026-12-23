@@ -7,7 +7,7 @@ import json
 import unittest
 from pathlib import Path
 
-from devices.myheadset.tooling import HEADSET, localconfig
+from devices.monterey.tooling import HEADSET, localconfig
 from overpressure.api.v2.headset import discover
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,13 +24,13 @@ class HeadsetTests(unittest.TestCase):
 
     def test_this_overpressure_runs_it(self):
         registry = discover()
-        self.assertNotIn("myheadset", registry.refused)
-        self.assertIn("myheadset", registry.headsets)
+        self.assertNotIn("monterey", registry.refused)
+        self.assertIn("monterey", registry.headsets)
 
     def test_its_private_files_are_in_its_own_folders(self):
         settings = localconfig.Settings()
         for place in (settings.identity, settings.backup, settings.loader):
-            self.assertTrue(place.startswith(("backup/myheadset/", "assets/myheadset/")), place)
+            self.assertTrue(place.startswith(("backup/monterey/", "assets/monterey/")), place)
 
     def test_every_command_and_step_has_its_module(self):
         commands = HEADSET.commands()

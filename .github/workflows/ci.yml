@@ -17,7 +17,7 @@ jobs:
   checks:
     uses: overpressure/overpressure/.github/workflows/headset-ci.yml@main
     with:
-      codename: myheadset
+      codename: monterey
     permissions:
       contents: read
       actions: read # an earlier pass of the same tree
