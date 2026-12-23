@@ -16,7 +16,7 @@ root.
   PICO 4's ([its layout](https://github.com/overpressure/phoenix/blob/main/AGENTS.md#layout)). `__init__.py` holds
   `HEADSET` (its commands, the window's steps, its doctor checks), beside `localconfig.py` (its settings: the
   defaults, what the installer records, a developer's `.env` overrides with `MONTEREY_` keys, `env.example`) and
-  `doctor.py` (its checks). `development/`: `devloop.py` the development commands (`dev`).
+  `doctor.py` (host checks) and `status.py` (USB identification). `development/`: `devloop.py` the development commands (`dev`).
 - `tests/`: host tests, no hardware, in the same folders as the code they test.
 - `docs/`: its documents, in the four parts of every overpressure repository ([docs/README.md](../README.md)).
   `README.md` is the owners' overview, in overpressure's

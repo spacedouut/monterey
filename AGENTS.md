@@ -55,8 +55,8 @@ Each file and folder, and where new code goes: [the repository](docs/develop/lay
 
 ## Hardware workflow
 
-How Meta Quest 1 is put into development mode, reached, flashed and brought back to stock, in a few lines here as it
-is found; the walkthrough and its traps: [working on the headset](docs/develop/hardware.md).
+Status reads Android properties or boot menu variables. The Linux test image uses a separate USB serial
+console. Keep the 4.4 reference headset unchanged. See [working on the headset](docs/develop/hardware.md).
 
 ## Testing policy
 

@@ -89,7 +89,9 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
 ## 5. Build and release the Overpressure installer
 
 - [ ] **Support Quest 1 in the app and command line.**
-  - [ ] Name the plugin and recognise supported headsets. Stop if the model, software or storage layout is uncertain.
+  - [x] Register Monterey and [check USB status](../reference/README.md) in the app and command line. Simulated Android and boot menu checks passed.
+  - [ ] Try Status on a real Quest 1 in both modes. Confirm the model, board and current slot where available.
+  - [ ] Check the software and storage layout before allowing changes. Stop if anything is uncertain.
   - [ ] Add backup, install, check, update and restore. Explain changes before asking permission and make retries safe.
   - [ ] Verify that updates preserve user data and support logs hide personal information.
 
