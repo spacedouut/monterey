@@ -28,7 +28,7 @@ g=/sys/kernel/config/usb_gadget/monterey
 	echo 0x0104 >idProduct
 	mkdir strings/0x409
 	echo Overpressure >strings/0x409/manufacturer
-	echo 'Monterey reader v1' >strings/0x409/product
+	echo 'Monterey reader v2' >strings/0x409/product
 	mkdir configs/c.1 functions/acm.usb0
 	ln -s "$g/functions/acm.usb0" configs/c.1/
 	set -- /sys/class/udc/*

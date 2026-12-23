@@ -20,6 +20,7 @@ for option in SCSI_UFS_QCOM PHY_QCOM_QMP_UFS BLK_DEV_SD EFI_PARTITION EXT4_FS US
 done
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+"${CROSS_COMPILE:-aarch64-linux-gnu-}gcc" -Os -static -nostdlib -no-pie -s -I"$src/tools/include/nolibc" "$here/stream.c" -o "$work/stream"
 for tool in return-to-fastboot display/show-eyes; do
 	"${CROSS_COMPILE:-aarch64-linux-gnu-}gcc" -Os -static -nostdlib -no-pie -s \
 		-fno-asynchronous-unwind-tables -fno-stack-protector \
@@ -38,6 +39,7 @@ file /bin/show-eyes $work/show-eyes 0755 0 0
 file /layout $here/layout.txt 0444 0 0
 file /init $here/init 0755 0 0
 file /bin/scan $here/scan 0755 0 0
+file /bin/stream $work/stream 0755 0 0
 file /bin/serve $here/serve 0755 0 0
 EOF_CPIO
 gzip -dc "$boot/Image.gz" | cmp - "$boot/Image"

@@ -10,21 +10,21 @@ while IFS= read -r -t 150 request; do
 		back) exit 0 ;;
 		status)
 			if [ -e /ready ]; then
-				echo 'MONTEREY 1 RO'
+				echo 'MONTEREY 2 RO'
 				cat /files/layout
 				for f in /files/camera_calibration_v2.json /files/PROX_PS_* /files/wlan_mac.bin /files/bt_nv.bin; do
 					[ -f "$f" ] || continue
 					echo "file ${f##*/} $(stat -c %s "$f")"
 				done
 			else
-				echo 'MONTEREY 1 ERROR'
+				echo 'MONTEREY 2 ERROR'
 			fi
 			echo END
 			continue ;;
 	esac
 	[ -e /ready ] || { echo ERROR; continue; }
 	case "$request" in
-		boot_[ab].img|system_[ab].img|modem_[ab].img|bluetooth_[ab].img)
+		boot_[ab].img|system_[ab].img|modem_[ab].img)
 			file=/files/$request
 			[ -b "$file" ] && [ "$(blockdev --getro "$file")" = 1 ] || exit 1
 			size=$(blockdev --getsize64 "$file") ;;
@@ -35,7 +35,7 @@ while IFS= read -r -t 150 request; do
 		*) echo ERROR; continue ;;
 	esac
 	echo "FILE $request $size"
-	dd if="$file" bs=256k 2>/dev/null
+	stream 3<"$file"
 	sum=$(sha256sum "$file")
 	echo "SHA256 ${sum%% *}"
 done

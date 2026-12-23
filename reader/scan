@@ -25,7 +25,7 @@ for part in /sys/class/block/sd*/partition; do
 	[ "$(blockdev --getro "/dev/$name")" = 1 ]
 	printf '%s %s %s %s\n' "$name" "$label" "$(cat "$path/start")" "$(cat "$path/size")" >> /actual
 	case "$label" in
-		system_[ab]|boot_[ab]|modem_[ab]|bluetooth_[ab]|private)
+		system_[ab]|boot_[ab]|modem_[ab]|private)
 			ln -s "/dev/$name" "/files/$label.img" ;;
 	esac
 done
