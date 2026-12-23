@@ -65,7 +65,7 @@ SteamVR and games are still untested.
 
 | Feature | | Notes |
 | --- | --- | --- |
-| Wi-Fi | 🟡 | Joined a 5 GHz network and reached the router. Disconnecting crashed the modem. |
+| Wi-Fi | 🟡 | Rejoined a 5 GHz network four times with the [driver fix](https://github.com/spacedouut/linux/pull/6). Linux still picks a random Wi-Fi address at boot. |
 | Bluetooth | 🟡 | Low Energy discovery works alongside Wi-Fi. Pairing still needs testing. |
 | Battery and charging | 🟡 | Linux reads charge, temperature, voltage and current. Charging still needs testing. |
 | Sleep | ❔ | |
