@@ -83,7 +83,10 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
     - [x] [Stream all four cameras at 60 frames per second, adjust exposure and match frames to motion timing pulses.](https://github.com/spacedouut/linux/blob/9c213b0ca5d4943d4e2bd7c651c0331623f8369a/Documentation/arm64/qcom/monterey/cameras.md#camera-timing-and-exposure)
     - [ ] Measure when each picture starts relative to its pulse and check the factory camera settings against a known scene.
   - [ ] **Controller tracking** — Pair both controllers and check that each hand’s position and rotation follow its controller.
-  - [ ] **Controller inputs and vibration** — Check the buttons, sticks, triggers and vibration on each controller.
+  - [ ] **[Controller inputs and vibration](https://github.com/spacedouut/linux/blob/0f769b7940b12744938283c6ef9fb2588240a4fb/Documentation/arm64/qcom/monterey/peripherals.md#touch-controllers)**
+    - [x] On Linux 4.4, both controllers reported button presses, stick movement, trigger pulls and grip squeezes. Each motion sensor picked up its controller’s vibration.
+    - [x] In simulation, Linux 7.2 replayed the inputs and sent vibration commands to each hand separately and both together. It retried a dropped stop command.
+    - [ ] Check the controls and vibration on both controllers with a real headset running Linux 7.2.
 
 ## 4. Run Steam and SteamVR
 

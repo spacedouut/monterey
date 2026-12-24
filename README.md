@@ -20,7 +20,7 @@ headset to the boot menu. Horizon stays on the headset. You do not need an Andro
 
 ✅ Works · 🟡 Works, with limits · ❌ Doesn't work yet · ❔ Not tested yet · ➖ Not on this headset
 
-These results come from [running Linux from memory](docs/develop/monterey-checklist.md) on the test headset.
+Unless noted, these results come from [running Linux 7.2 from memory](docs/develop/monterey-checklist.md) on the test headset.
 SteamVR and games are still untested.
 
 ### Display and comfort
@@ -46,10 +46,14 @@ SteamVR and games are still untested.
 
 ### Controllers
 
+We [tested an already paired set of Touch controllers](https://github.com/spacedouut/linux/blob/0f769b7940b12744938283c6ef9fb2588240a4fb/Documentation/arm64/qcom/monterey/peripherals.md#touch-controllers)
+on the reference headset running Linux 4.4. On Linux 7.2, controls and vibration passed in simulation.
+The status column shows what we’ve tested on a real headset running 7.2.
+
 | Feature | | Notes |
 | --- | --- | --- |
-| Buttons, sticks and triggers | ❔ | |
-| Vibration | ❔ | |
+| Buttons, sticks and triggers | ❔ | On 4.4, both controllers reported button presses, stick movement, trigger pulls and grip squeezes. |
+| Vibration | ❔ | On 4.4, each controller’s motion sensor picked up its own pulse. |
 | Battery level | ❔ | |
 | Pairing | ❔ | |
 
