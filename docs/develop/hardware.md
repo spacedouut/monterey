@@ -12,10 +12,10 @@ mode. There is no need to select anything at the boot menu.
 
 1. In Android with USB debugging approved, check that Status reports **Quest 1 Android**.
 2. At the boot menu, check for **Quest 1 boot menu** and compare the board and slot with the device.
-3. Confirm the report contains no serial numbers. Record the results in the [checklist](monterey-checklist.md).
+3. Confirm the report contains no serial numbers. Update the [checklist](monterey-checklist.md) only when a capability changes.
 
 The Linux 7.2 test image exposes a USB serial console. It can be running even if Status finds no ADB or
-fastboot device. Recovery and a normal boot into Horizon still need verification. Keep these checks read-only.
+fastboot device. Horizon boots normally. Recovery still needs verification. Keep these checks read-only.
 
 ## Build the reader
 
