@@ -81,7 +81,9 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
   - [x] **Head movement** — The dots stayed in place as the wearer looked around. Matching both screens’ refresh timing cleared the jitter and scanning effect. [Rotation test](https://github.com/spacedouut/linux/blob/0b9f017f23f899609763b022efd8261470834e2f/Documentation/arm64/qcom/monterey/peripherals.md#head-rotation)
   - [ ] **Cameras**
     - [x] [Stream all four cameras at 60 frames per second, adjust exposure and match frames to motion timing pulses.](https://github.com/spacedouut/linux/blob/9c213b0ca5d4943d4e2bd7c651c0331623f8369a/Documentation/arm64/qcom/monterey/cameras.md#camera-timing-and-exposure)
-    - [ ] Measure when each picture starts relative to its pulse and check the factory camera settings against a known scene.
+    - [x] Check the factory camera settings against a known scene. All 35 sampled views gave a headset position and rotation. Leaving one camera out predicted its marker corners within 2.3 pixels at the median.
+    - [ ] Measure when each picture starts relative to its timing pulse.
+    - [ ] Track movement live in a room without the screen target and recover after losing sight of the scene.
   - [ ] **Controller tracking** — Pair both controllers and check that each hand’s position and rotation follow its controller.
   - [ ] **[Controller inputs and vibration](https://github.com/spacedouut/linux/blob/0f769b7940b12744938283c6ef9fb2588240a4fb/Documentation/arm64/qcom/monterey/peripherals.md#touch-controllers)**
     - [x] On Linux 4.4, both controllers reported button presses, stick movement, trigger pulls and grip squeezes. Each motion sensor picked up its controller’s vibration.
