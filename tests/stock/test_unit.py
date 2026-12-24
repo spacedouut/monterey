@@ -46,6 +46,30 @@ def _backup(root: Path) -> tuple[Path, Path]:
 
 
 class UnitTests(unittest.TestCase):
+    def test_motion_calibration_must_match_the_camera_and_have_complete_offsets(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            backup, output = _backup(Path(temporary))
+            matrix = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+            imu = {
+                "DeviceFromImu": json.loads(_calibration(SERIAL))["CameraCalibration"][0]["DeviceFromCamera"],
+                "Gyroscope": {"RectificationMatrix": matrix, "Offset": {"ConstantOffset": [0, 0, 0]}},
+                "Accelerometer": {"RectificationMatrix": matrix, "Offset": {"OffsetAtZeroDegC": [0, 0, 0]}},
+            }
+            data = {"Device": {"SerialNumber": SERIAL}, "ImuCalibration": imu}
+            path = backup / "imu_calibration.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                extract(backup, output, SERIAL)
+            imu["Accelerometer"]["Offset"]["OffsetTemperatureCoefficient"] = [0, 0, 0]
+            data["Device"]["SerialNumber"] = "other"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                extract(backup, output, SERIAL)
+            data["Device"]["SerialNumber"] = SERIAL
+            path.write_text(json.dumps(data), encoding="utf-8")
+            extract(backup, output, SERIAL)
+            self.assertEqual((output / "calibration" / path.name).read_bytes(), path.read_bytes())
+
     def test_extracts_valid_device_data_and_radio_addresses(self):
         with tempfile.TemporaryDirectory() as temporary:
             backup, output = _backup(Path(temporary))

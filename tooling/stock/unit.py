@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 CALIBRATION = "camera_calibration_v2.json"
+IMU = "imu_calibration.json"
 PROXIMITY = (
     "PROX_PS_CAL_VERSION",
     "PROX_PS_CANC",
@@ -25,7 +26,7 @@ BT_SIZE = 9
 _CAMERA_IDS = {"0", "1", "2", "3"}
 _CAMERA_WIDTH = 640
 _CAMERA_HEIGHT = 480
-_CALIBRATION_SIZE_LIMIT = 1024 * 1024
+CALIBRATION_SIZE_LIMIT = 1024 * 1024
 _PROXIMITY_FILE_LIMIT = 15
 _U16_MAX = 65535
 _VERSION_MAX = 255
@@ -114,7 +115,7 @@ def _check_camera(camera: object) -> None:
 
 def check_calibration(data: bytes, serial: str) -> None:
     """Apply the validation used by the Monterey camera calibration fetcher."""
-    if len(data) > _CALIBRATION_SIZE_LIMIT:
+    if len(data) > CALIBRATION_SIZE_LIMIT:
         raise _InvalidUnitDataError
     try:
         document = json.loads(data)
@@ -140,6 +141,29 @@ def check_calibration(data: bytes, serial: str) -> None:
         raise _InvalidUnitDataError
     for camera in cameras:
         _check_camera(camera)
+
+
+def check_imu(data: bytes, serial: str) -> None:
+    """Require factory inertial measurements for this headset, allowing an empty sensor label."""
+    if len(data) > CALIBRATION_SIZE_LIMIT:
+        raise _InvalidUnitDataError
+    try:
+        document = json.loads(data)
+        if document["Device"]["SerialNumber"] != serial:
+            raise _InvalidUnitDataError
+        imu = document["ImuCalibration"]
+        _check_transform(imu["DeviceFromImu"])
+        for sensor, fields in (
+            ("Gyroscope", ("ConstantOffset",)),
+            ("Accelerometer", ("OffsetAtZeroDegC", "OffsetTemperatureCoefficient")),
+        ):
+            measurement = imu[sensor]
+            if not _numbers(measurement["RectificationMatrix"], 9):
+                raise _InvalidUnitDataError
+            if not all(_numbers(measurement["Offset"][key], 3) for key in fields):
+                raise _InvalidUnitDataError
+    except (KeyError, TypeError, ValueError, RecursionError):
+        raise _InvalidUnitDataError from None
 
 
 def _proximity_value(data: bytes) -> int:
@@ -198,13 +222,30 @@ def ipd_calibration(folder: Path) -> dict[str, bytes] | None:
     return present
 
 
+def _imu_calibration(folder: Path, serial: str) -> bytes | None:
+    """Allow older captures without motion calibration, and validate new ones."""
+    try:
+        metadata = (folder / IMU).lstat()
+    except FileNotFoundError:
+        return None
+    except OSError:
+        raise _InvalidUnitDataError from None
+    if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+        raise _InvalidUnitDataError
+    data = _read(folder, IMU, CALIBRATION_SIZE_LIMIT)
+    check_imu(data, serial)
+    return data
+
+
 def extract(backup_dir: Path, output: Path, serial: str) -> None:
     """Check all per-device settings before writing any of them to the new private folder."""
     if not serial:
         raise _InvalidUnitDataError
 
-    calibration = _read(backup_dir, CALIBRATION, _CALIBRATION_SIZE_LIMIT)
+    calibration = _read(backup_dir, CALIBRATION, CALIBRATION_SIZE_LIMIT)
     check_calibration(calibration, serial)
+
+    imu = _imu_calibration(backup_dir, serial)
 
     proximity: dict[str, bytes] = {}
     values: dict[str, int] = {}
@@ -225,6 +266,9 @@ def extract(backup_dir: Path, output: Path, serial: str) -> None:
         proximity_dir.mkdir(mode=0o700)
         with (calibration_dir / CALIBRATION).open("xb") as destination:
             destination.write(calibration)
+        if imu is not None:
+            with (calibration_dir / IMU).open("xb") as destination:
+                destination.write(imu)
         for name, data in proximity.items():
             with (proximity_dir / name).open("xb") as destination:
                 destination.write(data)
