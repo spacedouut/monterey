@@ -24,7 +24,7 @@ before starting the reader and after the same device returns to fastboot.
 The temporary Linux system marks the storage devices read-only. Both ends check all 57 partition
 names, offsets and sizes against [the tested layout](../../reader/layout.txt). Another board revision
 or storage layout needs its own checks. The reader mounts only the partition named `private`, read-only
-with journal replay disabled. It copies seven required files and any lens slider calibration into
+with journal replay disabled. It copies seven required files and any motion sensor and lens slider calibration into
 memory, checks the paths and unmounts the partition. It offers a fixed list of files over USB and
 never opens a remote shell.
 
@@ -33,7 +33,7 @@ or none. The host checks the two voltages in millivolts and the two travel dista
 It keeps the original bytes. A partial set, a link, an oversized file or a reversed range stops the copy.
 Offline extraction checks that the manifest covers every slider file before using it.
 
-The computer checks the factory camera serial against fastboot before requesting the large images.
+The computer checks the camera and motion sensor calibration serials against fastboot before requesting the large images.
 It acknowledges 16 KiB blocks so the Mac's serial queue can keep up. Each file must match the
 headset's independent SHA-256 calculation. After fastboot returns, the host verifies the saved files
 again and publishes the capture. A separate step reads ext4 and FAT directly from those files.

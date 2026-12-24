@@ -94,3 +94,9 @@ class PrepareTests(unittest.TestCase):
             names.update(reader.IPD_LIMITS)
             write_manifest()
             self.assertTrue(prepare.extract(self.settings, folder).is_dir())
+            (folder / "imu_calibration.json").write_bytes(b"x")
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                prepare.extract(self.settings, folder)
+            names.add("imu_calibration.json")
+            write_manifest()
+            self.assertTrue(prepare.extract(self.settings, folder).is_dir())

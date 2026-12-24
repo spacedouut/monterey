@@ -64,7 +64,8 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(device.recv(128), b"status\n")
 
     def test_inventory_accepts_older_reader_and_complete_ipd_groups(self):
-        for names in (set(reader.LIMITS), set(reader.LIMITS) | set(reader.IPD_LIMITS)):
+        for extra in (set(), set(reader.IPD_LIMITS), {"imu_calibration.json"}, set(reader.OPTIONAL_LIMITS)):
+            names = set(reader.LIMITS) | extra
             with self.subTest(names=names):
                 host, device = self.connected_pair()
                 lines = ["MONTEREY 2 RO", *sorted(reader.LAYOUT)]
@@ -78,6 +79,7 @@ class ReaderTests(unittest.TestCase):
     def test_inventory_rejects_partial_or_oversized_ipd_groups(self):
         for files in (
             {**reader.LIMITS, "IPD_MIN": 1},
+            {**reader.LIMITS, "imu_calibration.json": 1048577},
             {**reader.LIMITS, **dict.fromkeys(reader.IPD_LIMITS, reader.IPD_LIMITS["IPD_MIN"] + 1)},
         ):
             with self.subTest(files=files):

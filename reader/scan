@@ -46,6 +46,12 @@ copy_file()
 	cp "$src" "/files/$2"
 }
 copy_file calibration/camera_calibration_v2.json camera_calibration_v2.json 1048576
+imu=/private-ro/calibration/imu_calibration.json
+[ ! -L "$imu" ] || exit 1
+if [ -e "$imu" ]; then
+	[ -f "$imu" ] && [ -s "$imu" ] && [ "$(stat -c %h "$imu")" = 1 ] || exit 1
+	copy_file calibration/imu_calibration.json imu_calibration.json 1048576
+fi
 for item in PROX_PS_CAL_VERSION PROX_PS_CANC PROX_PS_THDL PROX_PS_THDH; do
 	copy_file "$item" "$item" 64
 done

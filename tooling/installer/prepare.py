@@ -85,14 +85,15 @@ def extract(settings: localconfig.Settings, folder: Path) -> Path:
         not isinstance(serial, str)
         or not serial
         or (selected and selected != serial)
-        or set(files) not in (required, with_ipd)
+        or files.keys() - {unit.IMU} not in (required, with_ipd)
         or any((folder / name).is_symlink() for name in files)
         or any(
-            (folder / name).exists() or (folder / name).is_symlink() for name in reader.IPD_LIMITS.keys() - files.keys()
+            (folder / name).exists() or (folder / name).is_symlink()
+            for name in reader.OPTIONAL_LIMITS.keys() - files.keys()
         )
         or any(files[name]["size"] != size for name, size in expected.items())
         or any(files[name]["size"] > limit for name, limit in reader.LIMITS.items())
-        or any(files[name]["size"] > limit for name, limit in reader.IPD_LIMITS.items() if name in files)
+        or any(files[name]["size"] > limit for name, limit in reader.OPTIONAL_LIMITS.items() if name in files)
     ):
         msg = "The capture is incomplete or belongs to another headset."
         raise ValueError(msg)

@@ -31,6 +31,10 @@ class FirmwareTests(unittest.TestCase):
             self.assertEqual((root / "radio/ath10k/WCN3990/hw1.0/board.bin").read_bytes(), b"/image/bdwlan.bin")
             self.assertEqual((root / "radio/qca/crnv21.bin").read_bytes(), b"/system/vendor/firmware/crnv21.bin")
             self.assertEqual((root / "reference/libsyncboss.so").read_bytes(), b"/system/vendor/lib64/libsyncboss.so")
+            self.assertEqual(
+                (root / "tracking/lib64/libtrackingengines.so").read_bytes(), b"/system/lib64/libtrackingengines.so"
+            )
+            self.assertEqual((root / "tracking/bin/trackingservice").read_bytes(), b"/system/bin/trackingservice")
             manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["files"], assets.manifest_files(root))
             self.assertEqual(manifest["sources"]["audio/CM710X.bin"], "system_b.img:/system/vendor/firmware/CM710X.bin")

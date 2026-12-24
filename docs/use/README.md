@@ -27,8 +27,10 @@ and set its checksum on the computer that will run Overpressure.
 4. Wait for Overpressure to finish checking the files. It prints the folder names for the capture
    and the extracted files. Keep both folders private. They contain headset identifiers and vendor software.
 
-The capture includes both boot images, the active system and modem images, and seven small factory
-files. If the headset has lens slider calibration, the reader also copies its four settings.
+The capture includes both boot images, the active system and modem images, and factory settings.
+The updated reader copies the motion sensor calibration when present. The computer extracts Meta’s
+tracking software from the saved system image. No extra download is needed.
+If the headset has lens slider calibration, the reader also copies its four settings.
 The reader leaves your apps, accounts, photos and games alone. The copy is **incomplete for recovery**.
 Do not erase Horizon or change boot slots based on it.
 

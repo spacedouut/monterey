@@ -55,6 +55,11 @@ Older captures still work. If that folder is missing, use the updated reader for
 Never substitute files from another headset. Set `IPD_CAL` to that headset's extracted `ipd/` folder
 when building the [lens slider RAM test](https://github.com/spacedouut/linux/blob/2acbeb1cc7cc8b9ea8bc18989a8c1bce39f84064/Documentation/arm64/qcom/monterey/peripherals.md#lens-spacing-ipd).
 
+The updated reader adds `calibration/imu_calibration.json` when present. Older captures can supply the
+tracking software but need a fresh capture for the missing motion sensor file. The computer copies
+the tracking engine, its supporting libraries and the tracking service into `firmware/tracking/`.
+Extraction does not run them or copy room maps.
+
 The firmware folder has `audio/`, `gpu/`, `radio/` and a separate `reference/` folder for the four
 Android camera and SyncBoss libraries. Linux does not run these libraries.
 The Linux distribution still supplies the A530 microcode pair, ath10k firmware and regulatory database.
