@@ -53,7 +53,7 @@ The extracted folder contains `calibration/`, `proximity/`, `wifi_mac`, `bt_mac`
 New captures can also produce an `ipd/` folder containing `IPD_MIN`, `IPD_MAX`, `IAD_MIN` and `IAD_MAX`.
 Older captures still work. If that folder is missing, use the updated reader for a fresh capture.
 Never substitute files from another headset. Set `IPD_CAL` to that headset's extracted `ipd/` folder
-when building the [lens slider RAM test](https://github.com/spacedouut/linux/blob/19e8263fee231a5a59598371ad2867bd1c67b1a3/Documentation/arm64/qcom/monterey/peripherals.md#lens-spacing-ipd).
+when building the [lens slider RAM test](https://github.com/spacedouut/linux/blob/2acbeb1cc7cc8b9ea8bc18989a8c1bce39f84064/Documentation/arm64/qcom/monterey/peripherals.md#lens-spacing-ipd).
 
 The firmware folder has `audio/`, `gpu/`, `radio/` and a separate `reference/` folder for the four
 Android camera and SyncBoss libraries. Linux does not run these libraries.

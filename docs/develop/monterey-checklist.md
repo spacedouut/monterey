@@ -72,7 +72,9 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
   - [x] **Speakers** — On Samsung PVT, the low tone played on the left and the higher tone on the right. The speaker amplifier switched off after playback. [Results](https://github.com/spacedouut/linux/blob/e11c086faff513226ce299634f7df8f50da3521a/Documentation/arm64/qcom/monterey/peripherals.md#speakers-microphone-and-headphones)
   - [x] **Microphone** — Linux picked up sound and mute worked. Both channels showed the same levels. [Results](https://github.com/spacedouut/linux/blob/3c1b14be190ce2efa4bb09da8ea405988cbf4354/Documentation/arm64/qcom/monterey/peripherals.md#microphone-and-headphones)
   - [x] **Headphones** — Linux detected each plug and unplug. The listener confirmed stereo through [both sockets](https://github.com/spacedouut/linux/blob/3c1b14be190ce2efa4bb09da8ea405988cbf4354/Documentation/arm64/qcom/monterey/peripherals.md#microphone-and-headphones), one at a time.
-  - [ ] **[Lens slider](https://github.com/spacedouut/linux/blob/19e8263fee231a5a59598371ad2867bd1c67b1a3/Documentation/arm64/qcom/monterey/peripherals.md#lens-spacing-ipd)** — Copy this headset’s settings. Move the slider all the way across and back. Check that the distance changes smoothly, repeats at both ends and Volume Up still works.
+  - [ ] **[Lens slider](https://github.com/spacedouut/linux/blob/2acbeb1cc7cc8b9ea8bc18989a8c1bce39f84064/Documentation/arm64/qcom/monterey/peripherals.md#lens-spacing-ipd)**
+    - [x] Overpressure copied all four factory settings. Linux reported about 59.1–69.9 mm across repeated sweeps and detected the Volume Up press and release.
+    - [ ] Check the jumps during movement. Readings held steady at each stop.
   - [x] **Wear sensor** — Linux detected all three covers and uncovers. It also detected the wearer putting the headset on and taking it off. [Results](https://github.com/spacedouut/linux/blob/4a3f0345fcc45aaf304fa4866022a8a1ddd21c5f/Documentation/arm64/qcom/monterey/peripherals.md#wear-sensor)
 
 - [ ] **Track the headset and both controllers.**
