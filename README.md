@@ -31,7 +31,7 @@ SteamVR and games are still untested.
 | Lens distance (IPD) | ❔ | Simulated readings passed. The physical slider still needs a test. |
 | Standby when taken off | ❔ | |
 | Cooling | 🟡 | The fan sped up automatically and slowed down again as the headset cooled. |
-| Graphics | 🟡 | The Adreno 540 drew smooth motion in both eyes in a short test. |
+| Graphics | 🟡 | OpenGL motion worked in both eyes. A [Vulkan test](docs/develop/steamos-steamvr.md) showed one verified picture on both displays using the Quest’s Android driver. |
 
 ### Tracking
 
