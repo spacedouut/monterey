@@ -28,7 +28,7 @@ SteamVR and games are still untested.
 | Feature | | Notes |
 | --- | --- | --- |
 | Both displays | 🟡 | 1440 × 1600 per eye at 72 Hz. Both screens dim, switch off and wake up together. |
-| Lens distance (IPD) | ❔ | Simulated readings passed. The physical slider still needs a test. |
+| Lens distance (IPD) | 🟡 | The slider reported about 59.1–69.9 mm using the headset’s own calibration. Readings held steady at rest but sometimes jumped during movement. |
 | Standby when taken off | ❔ | |
 | Cooling | 🟡 | The fan sped up automatically and slowed down again as the headset cooled. |
 | Graphics | 🟡 | OpenGL motion worked in both eyes. A [Vulkan test](docs/develop/steamos-steamvr.md) showed one verified picture on both displays using the Quest’s Android driver. |
