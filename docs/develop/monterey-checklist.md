@@ -88,7 +88,7 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
 Follow the [SteamOS and SteamVR test plan](steamos-steamvr.md).
 
 - [ ] **Make a repeatable SteamOS build.**
-  - [ ] Draw a test picture with Vulkan on the Adreno 540, verify the result and show it in both eyes.
+  - [x] Draw a [Vulkan test picture](steamos-steamvr.md#1-from-one-frame-to-a-running-application) on the Adreno 540. All 3,869 pixels matched and both displays refreshed it 144 times.
   - [ ] Check which Steam Frame programs run on the Quest’s older processor and graphics chip. Record missing features and memory use.
   - [ ] Check login, the library, saved settings, a simple game and streaming.
 

@@ -1,32 +1,34 @@
 # Getting SteamVR onto Quest 1
 
-**First prove that Vulkan can draw on the Adreno 540 under Linux 7.2.** This is the biggest
-unknown for running SteamVR locally. We can build the SteamOS filesystem alongside that work.
-Neither experiment needs to replace Horizon.
+**The Quest 1 drew a Vulkan picture under Linux 7.2.** The next step is to run a regular
+Linux Vulkan program and keep drawing new frames. We can build the SteamOS filesystem
+alongside that work. Both experiments can leave Horizon in place.
 
-## 1. Get one frame out of Vulkan
+## 1. From one frame to a running application
 
 Our [GPU log][gpu] shows Mesa OpenGL ES 3.1 on the real Adreno 540. [SteamVR on Linux][valve]
-uses Vulkan. Mesa's [Turnip driver][mesa] does not cover the Quest's Adreno 5xx generation.
+uses Vulkan. Mesa's [Turnip driver][mesa] rejected the Quest's 540 at device discovery.
+Nicolas Riera [used the Android Vulkan driver][vendor] on Linux 4.4 with Android's
+[framebuffer driver][scanout]. Linux 7.2 uses the MSM graphics driver and DRM/KMS.
 
-Nicolas Riera [got the Android Vulkan driver working][vendor] on Quest 1 with Linux 4.4.
-His [display path][scanout] also uses Android's framebuffer driver. On 7.2 we use Linux's
-MSM graphics driver and DRM/KMS to control the screens. Two interfaces need checking.
+On a Samsung PVT headset, a private RAM test loaded the headset’s own Android Vulkan
+driver and shader compiler. A small adapter translated the driver's requests into Linux
+graphics operations. It ran once per picture. We checked the GPU completion signal, the
+fault counter and every pixel. The 73 × 53 pattern matched all 3,869 pixels, including
+after GPU sleep. A deliberately wrong shader failed on 2,915 pixels.
 
-* **Drawing.** The Quest's Android driver expects Qualcomm's KGSL interface and Android memory
-  allocation. Our kernel has [some KGSL support][kgsl], but it reports an Adreno 750 and assumes
-  newer hardware for shared GPU state. [Request routing][ioctl] requires the MSM driver built
-  into the kernel. The [memory mapping hook][mmap] is disabled. Compare the requests made on 4.4
-  with what 7.2 actually supports, including buffer allocation, mapping and completion signals.
-  Changing the reported model alone would leave those differences in place.
-* **Showing a frame.** Check whether Linux can share the rendered buffer with both screen
-  controllers and wait for drawing to finish before presenting it. Check both eyes advance
-  together. Record any extra copies and the time they cost.
+The adapter runs in userspace. The kernel's existing [KGSL code][kgsl] assumes a newer
+GPU, [request routing][ioctl] expects a built-in MSM driver and the [memory mapping
+hook][mmap] is disabled. The test left all three alone.
 
-Use a private copy of this headset's driver for experiments. Start with `vulkaninfo --summary`.
-Confirm the device is the 540 and hardware rendering is active. Draw a known pattern off screen,
-wait for it, then read back the result. Repeat after GPU sleep. A software renderer can help
-debug startup, but only a hardware result passes this step.
+Both display controllers used the checked image. Each refreshed it 144 times in 2.003
+seconds and switched off. We checked the display buffers and counters electronically.
+Copying and scaling the picture on the CPU took 44 ms for one eye and 26 ms for the
+other. That exceeds the 13.9 ms available for a new pair at 72 Hz.
+
+Next, run several draws in the same process through the Linux Vulkan loader. Share the
+finished buffers with both display controllers and wait for each draw before presenting
+it. Count distinct pictures separately from screen refreshes. SteamVR is still untested.
 
 ## 2. Build a SteamOS system we can reproduce
 
