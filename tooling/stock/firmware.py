@@ -32,6 +32,15 @@ _TRACKING = (
     "lib64/libtrackingutils.so",
     "lib64/libossdk.oculus.so",
     "bin/trackingservice",
+    # libhexagon opens the tracking module on the audio DSP through FastRPC.
+    "lib64/libadsprpc_system.so",
+    "lib/rfsa/adsp/libhexagon_skel.so",
+    "lib/rfsa/adsp/libc++.so.1",
+    "lib/rfsa/adsp/libc++abi.so.1",
+    "vendor/dsp/fastrpc_shell_0",
+    "vendor/bin/adsprpcd",
+    "vendor/lib64/libadsp_default_listener.so",
+    "vendor/lib64/libadsprpc.so",
 )
 _SYSTEM_PATHS = {name: "/system/vendor/" + relative for name, relative in _SYSTEM.items()} | {
     "tracking/" + relative: "/system/" + relative for relative in _TRACKING

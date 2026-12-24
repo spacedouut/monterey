@@ -58,7 +58,8 @@ when building the [lens slider RAM test](https://github.com/spacedouut/linux/blo
 The updated reader adds `calibration/imu_calibration.json` when present. Older captures can supply the
 tracking software but need a fresh capture for the missing motion sensor file. The computer copies
 the tracking engine, its supporting libraries and the tracking service into `firmware/tracking/`.
-Extraction does not run them or copy room maps.
+That folder also holds the module that runs on the headset’s audio processor and the FastRPC
+files it uses to communicate with the main CPU. Extraction does not run them or copy room maps.
 
 The firmware folder has `audio/`, `gpu/`, `radio/` and a separate `reference/` folder for the four
 Android camera and SyncBoss libraries. Linux does not run these libraries.

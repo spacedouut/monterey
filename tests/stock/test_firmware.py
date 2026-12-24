@@ -35,6 +35,12 @@ class FirmwareTests(unittest.TestCase):
                 (root / "tracking/lib64/libtrackingengines.so").read_bytes(), b"/system/lib64/libtrackingengines.so"
             )
             self.assertEqual((root / "tracking/bin/trackingservice").read_bytes(), b"/system/bin/trackingservice")
+            for relative in (
+                "lib/rfsa/adsp/libhexagon_skel.so",
+                "vendor/dsp/fastrpc_shell_0",
+                "vendor/lib64/libadsp_default_listener.so",
+            ):
+                self.assertEqual((root / "tracking" / relative).read_bytes(), f"/system/{relative}".encode())
             manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["files"], assets.manifest_files(root))
             self.assertEqual(manifest["sources"]["audio/CM710X.bin"], "system_b.img:/system/vendor/firmware/CM710X.bin")
