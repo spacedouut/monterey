@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import stat
 from typing import TYPE_CHECKING, TypeGuard
 
 if TYPE_CHECKING:
@@ -18,6 +19,8 @@ PROXIMITY = (
     "PROX_PS_THDL",
     "PROX_PS_THDH",
 )
+IPD = ("IPD_MIN", "IPD_MAX", "IAD_MIN", "IAD_MAX")
+IPD_FILE_LIMIT = 32
 BT_SIZE = 9
 _CAMERA_IDS = {"0", "1", "2", "3"}
 _CAMERA_WIDTH = 640
@@ -27,6 +30,12 @@ _PROXIMITY_FILE_LIMIT = 15
 _U16_MAX = 65535
 _VERSION_MAX = 255
 _ROTATION_TOLERANCE = 1e-4
+# The PM8998 input measures up to 1875 mV. IAD gives lens travel in mm.
+_IPD_MV_MIN = 1
+_IPD_MV_MAX = 1875
+_IAD_MM_MIN = 0.1
+_IAD_MM_MAX = 25
+_IPD_NUMBER = re.compile(rb"\+?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)\r?\n?\Z")
 
 
 class _InvalidUnitDataError(ValueError):
@@ -35,7 +44,7 @@ class _InvalidUnitDataError(ValueError):
     def __init__(self) -> None:
         """Give a safe explanation without including device values."""
         super().__init__(
-            "Check that the factory calibration and radio addresses belong to this headset and are complete."
+            "Check that the factory calibration, optional IPD calibration and radio addresses are complete."
         )
 
 
@@ -160,6 +169,35 @@ def _addresses(folder: Path) -> dict[str, bytes]:
     }
 
 
+def ipd_calibration(folder: Path) -> dict[str, bytes] | None:
+    """Read an optional, complete set of plain files without following links."""
+    present = {}
+    for name in IPD:
+        path = folder / name
+        try:
+            metadata = path.lstat()
+        except FileNotFoundError:
+            continue
+        except OSError:
+            raise _InvalidUnitDataError from None
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+            raise _InvalidUnitDataError
+        present[name] = _read(folder, name, IPD_FILE_LIMIT)
+    if not present:
+        return None
+    if set(present) != set(IPD):
+        raise _InvalidUnitDataError
+    if not all(_IPD_NUMBER.fullmatch(data) for data in present.values()):
+        raise _InvalidUnitDataError
+    values = {name: float(data) for name, data in present.items()}
+    if not (
+        _IPD_MV_MIN <= values["IPD_MIN"] < values["IPD_MAX"] <= _IPD_MV_MAX
+        and _IAD_MM_MIN <= values["IAD_MIN"] < values["IAD_MAX"] <= _IAD_MM_MAX
+    ):
+        raise _InvalidUnitDataError
+    return present
+
+
 def extract(backup_dir: Path, output: Path, serial: str) -> None:
     """Check all per-device settings before writing any of them to the new private folder."""
     if not serial:
@@ -178,6 +216,7 @@ def extract(backup_dir: Path, output: Path, serial: str) -> None:
         raise _InvalidUnitDataError
 
     macs = _addresses(backup_dir)
+    ipd = ipd_calibration(backup_dir)
 
     try:
         calibration_dir = output / "calibration"
@@ -189,6 +228,12 @@ def extract(backup_dir: Path, output: Path, serial: str) -> None:
         for name, data in proximity.items():
             with (proximity_dir / name).open("xb") as destination:
                 destination.write(data)
+        if ipd is not None:
+            ipd_dir = output / "ipd"
+            ipd_dir.mkdir(mode=0o700)
+            for name, data in ipd.items():
+                with (ipd_dir / name).open("xb") as destination:
+                    destination.write(data)
         for name, data in macs.items():
             with (output / name).open("xb") as destination:
                 destination.write(data)

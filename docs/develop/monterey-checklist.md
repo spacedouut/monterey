@@ -63,7 +63,7 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
   - [x] **GPU and both screens** — `stress-gpu` held 710 MHz for four minutes without faults or throttling. The GPU peaked at 57.4 °C and cooled to 35.1 °C. The battery peaked at 29.4 °C. The heavy test drew 12 pairs per second while both screens refreshed at 72 Hz. [Results](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/gpu.md#gpu-and-screen-stress-test) · [Log](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/pvt-sdc-gpu-stress.txt)
   - [x] **Combined load** — `stress-gpu --with-cpu` ran all eight cores and both screens for four minutes. The GPU held 710 MHz. The faster cores fell from 2.21 to 1.83 GHz and recovered after cooldown. The cause is still unknown. [Results](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/gpu.md#combined-cpu-and-gpu-test) · [Log](https://github.com/spacedouut/linux/blob/5daac15c59d2d56dc35e6e9b9a0526b9bf8fa389/Documentation/arm64/qcom/monterey/pvt-sdc-combined-stress.txt)
 
-- [x] **Connect the headset and check sound and controls.**
+- [ ] **Connect the headset and check sound and controls.**
   - [x] **Wi-Fi and Bluetooth together** — Linux joined a 5 GHz network and reached the router while Bluetooth scanned and switched off and on. [Radio results](https://github.com/spacedouut/linux/blob/3b9f7228eddcc6977f18d5ede973590352464393/Documentation/arm64/qcom/monterey/peripherals.md#radio-results)
   - [x] **Wi-Fi reconnects** — with the [driver fix](https://github.com/spacedouut/linux/pull/6), all four reconnects and 20 router pings passed without a modem crash.
   - [x] **Wi-Fi address** — the private RAM image used this headset’s factory address on two boots, through both scans and after restarting Wi-Fi.
@@ -72,17 +72,23 @@ Each main checkbox is a goal. Put new steps under the goal they serve. When repe
   - [x] **Speakers** — On Samsung PVT, the low tone played on the left and the higher tone on the right. The speaker amplifier switched off after playback. [Results](https://github.com/spacedouut/linux/blob/e11c086faff513226ce299634f7df8f50da3521a/Documentation/arm64/qcom/monterey/peripherals.md#speakers-microphone-and-headphones)
   - [x] **Microphone** — Linux picked up sound and mute worked. Both channels showed the same levels. [Results](https://github.com/spacedouut/linux/blob/3c1b14be190ce2efa4bb09da8ea405988cbf4354/Documentation/arm64/qcom/monterey/peripherals.md#microphone-and-headphones)
   - [x] **Headphones** — Linux detected each plug and unplug. The listener confirmed stereo through [both sockets](https://github.com/spacedouut/linux/blob/3c1b14be190ce2efa4bb09da8ea405988cbf4354/Documentation/arm64/qcom/monterey/peripherals.md#microphone-and-headphones), one at a time.
+  - [ ] **[Lens slider](https://github.com/spacedouut/linux/blob/19e8263fee231a5a59598371ad2867bd1c67b1a3/Documentation/arm64/qcom/monterey/peripherals.md#lens-spacing-ipd)** — Copy this headset’s settings. Move the slider all the way across and back. Check that the distance changes smoothly, repeats at both ends and Volume Up still works.
   - [x] **Wear sensor** — Linux detected all three covers and uncovers. It also detected the wearer putting the headset on and taking it off. [Results](https://github.com/spacedouut/linux/blob/4a3f0345fcc45aaf304fa4866022a8a1ddd21c5f/Documentation/arm64/qcom/monterey/peripherals.md#wear-sensor)
 
 - [ ] **Track the headset and both controllers.**
   - [x] **Head movement** — The dots stayed in place as the wearer looked around. Matching both screens’ refresh timing cleared the jitter and scanning effect. [Rotation test](https://github.com/spacedouut/linux/blob/0b9f017f23f899609763b022efd8261470834e2f/Documentation/arm64/qcom/monterey/peripherals.md#head-rotation)
-  - [ ] **Cameras** — Read all four cameras together. Match their timing to the motion sensors and use each headset’s own calibration.
+  - [ ] **Cameras**
+    - [x] [Stream all four cameras at 60 frames per second, adjust exposure and match frames to motion timing pulses.](https://github.com/spacedouut/linux/blob/9c213b0ca5d4943d4e2bd7c651c0331623f8369a/Documentation/arm64/qcom/monterey/cameras.md#camera-timing-and-exposure)
+    - [ ] Measure when each picture starts relative to its pulse and check the factory camera settings against a known scene.
   - [ ] **Controller tracking** — Pair both controllers and check that each hand’s position and rotation follow its controller.
   - [ ] **Controller inputs and vibration** — Check the buttons, sticks, triggers and vibration on each controller.
 
 ## 4. Run Steam and SteamVR
 
+Follow the [SteamOS and SteamVR test plan](steamos-steamvr.md).
+
 - [ ] **Make a repeatable SteamOS build.**
+  - [ ] Draw a test picture with Vulkan on the Adreno 540, verify the result and show it in both eyes.
   - [ ] Check which Steam Frame programs run on the Quest’s older processor and graphics chip. Record missing features and memory use.
   - [ ] Check login, the library, saved settings, a simple game and streaming.
 

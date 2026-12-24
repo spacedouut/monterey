@@ -65,3 +65,32 @@ class PrepareTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integrity"):
             prepare.extract(self.settings, self.root)
         self.assertFalse(self.settings.path("extracted").exists())
+
+    def test_offline_extraction_accepts_old_captures_and_complete_ipd_groups(self):
+        partitions = {"boot_a.img": 2}
+        folder = self.root / "capture"
+        folder.mkdir()
+        (folder / ".DS_Store").write_bytes(b"unrelated")
+        names = set(partitions) | set(reader.LIMITS)
+        for name in names:
+            (folder / name).write_bytes(b"xx" if name in partitions else b"x")
+
+        def write_manifest() -> None:
+            files = {name: backup.digest(folder / name) for name in names}
+            (folder / "manifest.json").unlink(missing_ok=True)
+            backup.save_new(folder / "manifest.json", {"schema": 1, "slot": "a", "serial": "example", "files": files})
+
+        with (
+            mock.patch.object(reader, "partitions", return_value=partitions),
+            mock.patch.object(prepare.unit, "extract"),
+            mock.patch.object(prepare.firmware, "extract"),
+        ):
+            write_manifest()
+            self.assertTrue(prepare.extract(self.settings, folder).is_dir())
+            for name in reader.IPD_LIMITS:
+                (folder / name).write_bytes(b"1")
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                prepare.extract(self.settings, folder)
+            names.update(reader.IPD_LIMITS)
+            write_manifest()
+            self.assertTrue(prepare.extract(self.settings, folder).is_dir())

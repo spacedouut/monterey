@@ -49,6 +49,16 @@ copy_file calibration/camera_calibration_v2.json camera_calibration_v2.json 1048
 for item in PROX_PS_CAL_VERSION PROX_PS_CANC PROX_PS_THDL PROX_PS_THDH; do
 	copy_file "$item" "$item" 64
 done
+ipd_count=0
+for item in IPD_MIN IPD_MAX IAD_MIN IAD_MAX; do
+	src=/private-ro/$item
+	[ ! -L "$src" ] || exit 1
+	[ -e "$src" ] || continue
+	[ -f "$src" ] && [ -s "$src" ] && [ "$(stat -c %h "$src")" = 1 ] || exit 1
+	copy_file "$item" "$item" 32
+	ipd_count=$((ipd_count + 1))
+done
+[ "$ipd_count" -eq 0 ] || [ "$ipd_count" -eq 4 ] || exit 1
 copy_file wlan_mac.bin wlan_mac.bin 1024
 copy_file bluetooth/.bt_nv.bin bt_nv.bin 128
 umount /private-ro
